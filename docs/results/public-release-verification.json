@@ -1,0 +1,179 @@
+{
+  "checkedAt": "2026-12-30T18:04:29.234Z",
+  "origins": {
+    "main": "https://relayproof-siddi7-web.onrender.com",
+    "supplier": "https://relayproof-siddi7-supplier.onrender.com",
+    "compliance": "https://relayproof-siddi7-compliance.onrender.com"
+  },
+  "readiness": {
+    "database": "postgresql",
+    "status": "ready"
+  },
+  "preview": {
+    "v1": {
+      "decision": "ELIGIBLE",
+      "totalMinor": 10300000
+    },
+    "v2": {
+      "decision": "BLOCKED",
+      "totalMinor": 9500000
+    },
+    "v3": {
+      "decision": "ELIGIBLE",
+      "totalMinor": 10300000
+    },
+    "demoWritable": false
+  },
+  "evidence": {
+    "asOf": "2026-12-30T18:04:28.487Z",
+    "synthetic": true,
+    "releases": [
+      {
+        "candidate": "v1",
+        "mode": "fixture",
+        "decision": "ELIGIBLE",
+        "checks": [
+          {
+            "contractId": "inventory-availability",
+            "status": "PASS",
+            "evidenceId": "a657d63a-b89c-4d88-913a-865425596855",
+            "checkedAt": "2026-12-30 17:58:03.325414+00",
+            "expiresAt": "2026-12-31 17:58:03.325414+00",
+            "firstFailure": null
+          },
+          {
+            "contractId": "procurement-budget",
+            "status": "PASS",
+            "evidenceId": "2e214b00-a553-43db-bc3c-004452154568",
+            "checkedAt": "2026-12-30 17:58:03.325414+00",
+            "expiresAt": "2026-12-31 17:58:03.325414+00",
+            "firstFailure": null
+          }
+        ]
+      },
+      {
+        "candidate": "v1",
+        "mode": "live",
+        "decision": "BLOCKED",
+        "checks": [
+          {
+            "contractId": "inventory-availability",
+            "status": "NOT_TESTED",
+            "evidenceId": null
+          },
+          {
+            "contractId": "procurement-budget",
+            "status": "NOT_TESTED",
+            "evidenceId": null
+          }
+        ]
+      },
+      {
+        "candidate": "v2",
+        "mode": "fixture",
+        "decision": "BLOCKED",
+        "checks": [
+          {
+            "contractId": "inventory-availability",
+            "status": "PASS",
+            "evidenceId": "1fb826eb-1ab1-4580-9782-fa8fccef9611",
+            "checkedAt": "2026-12-30 17:58:03.530686+00",
+            "expiresAt": "2026-12-31 17:58:03.530686+00",
+            "firstFailure": null
+          },
+          {
+            "contractId": "procurement-budget",
+            "status": "FAIL",
+            "evidenceId": "1a4cefaf-fcbd-49c0-a765-15384765fadf",
+            "checkedAt": "2026-12-30 17:58:03.530686+00",
+            "expiresAt": "2026-12-31 17:58:03.530686+00",
+            "firstFailure": {
+              "assertion": "sum-equals",
+              "scenario": "budget-over",
+              "cell": "candidate/v2/base",
+              "expected": 10300000,
+              "observed": 9500000,
+              "type": "sumEquals"
+            }
+          }
+        ]
+      },
+      {
+        "candidate": "v2",
+        "mode": "live",
+        "decision": "BLOCKED",
+        "checks": [
+          {
+            "contractId": "inventory-availability",
+            "status": "NOT_TESTED",
+            "evidenceId": null
+          },
+          {
+            "contractId": "procurement-budget",
+            "status": "NOT_TESTED",
+            "evidenceId": null
+          }
+        ]
+      },
+      {
+        "candidate": "v3",
+        "mode": "fixture",
+        "decision": "ELIGIBLE",
+        "checks": [
+          {
+            "contractId": "inventory-availability",
+            "status": "PASS",
+            "evidenceId": "10a65c3b-4b4e-4e41-a685-282049c6c732",
+            "checkedAt": "2026-12-30 17:58:03.633486+00",
+            "expiresAt": "2026-12-31 17:58:03.633486+00",
+            "firstFailure": null
+          },
+          {
+            "contractId": "procurement-budget",
+            "status": "PASS",
+            "evidenceId": "302ca03e-337f-4a5e-bde3-9d5a8c674e17",
+            "checkedAt": "2026-12-30 17:58:03.633486+00",
+            "expiresAt": "2026-12-31 17:58:03.633486+00",
+            "firstFailure": null
+          }
+        ]
+      },
+      {
+        "candidate": "v3",
+        "mode": "live",
+        "decision": "BLOCKED",
+        "checks": [
+          {
+            "contractId": "inventory-availability",
+            "status": "NOT_TESTED",
+            "evidenceId": null
+          },
+          {
+            "contractId": "procurement-budget",
+            "status": "NOT_TESTED",
+            "evidenceId": null
+          }
+        ]
+      }
+    ]
+  },
+  "publicMutation": {
+    "status": 403,
+    "code": "DEMO_READ_ONLY"
+  },
+  "browserTests": {
+    "scripted": true,
+    "approvedPeer": true,
+    "declinedPeer": true,
+    "standalonePeers": true,
+    "publicLanding": true,
+    "completedRun": true,
+    "video": {
+      "duration": 84.32,
+      "width": 1440,
+      "height": 900
+    },
+    "mobileWidth": 390,
+    "pageErrors": []
+  }
+}

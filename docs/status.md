@@ -2,6 +2,14 @@
 
 ## Local milestones
 
+### Public deployment verification, 30 December 2026
+
+The entrant supplied Render Blueprint ID `exs-dcqkbbnlk1mc73bh9o90`. The actual [public website](https://relayproof-siddi7-web.onrender.com/) and both peer origins served their expected manifests over HTTPS. The PostgreSQL readiness endpoint returned 200 and ready. The public fixture preview returned v1 ELIGIBLE (10,300,000 paise), v2 BLOCKED (9,500,000 paise) and v3 ELIGIBLE (10,300,000 paise). The public demo mutation was rejected with HTTP 403. Manifest and network CORS were present; the sandbox worker CSP was present.
+
+All five public official checks passed under `npm run conformance:release -- --scripted-only` using the declared HTTPS origins. Raw reports are in [results/release-public](results/release-public/). Three public scripted browser tests passed: approved grounded supplier interaction, declined consent and standalone peer boot. The public landing, replay and video were browser-verified; the video is 84.32 seconds at 1440 × 900, no horizontal overflow at 390px, and no page errors were observed. Screenshots in [public-landing.png](screenshots/public-landing.png) and [public-completed-run.png](screenshots/public-completed-run.png). [Public API evidence](results/public-release-verification.json) includes the actual current fixture and live-policy decisions.
+
+The user's emailed failure corresponds to GitHub Actions run 52755495721 (Chrome sandbox not initialized). The replacement [run 52755949359](https://github.com/siddi7/relayproof/actions/runs/52755949359) remains successful at commit 35c1f100d5ccf4debdddedbb1eedec9a120d948b. No further CI code fix is indicated. No encrypted local OpenRouter conformance key has been configured, and no entrant narration has been supplied. Those remain necessary for the final real-model check and YouTube submission materials.
+
 ### Public release preparation, 30 December 2026
 
 The entrant authorized public source and demo publication with a zero-cost constraint and chose Render. The proposed Blueprint defines one free Node service, two static agent sites and one free PostgreSQL instance. Render's published Blueprint schema validated the configuration. Actual deployment domains and resource access remain to be verified.
@@ -13,6 +21,8 @@ The isolated production release profile built all five bundles with `RELAYPROOF_
 The entrant will record the narration using the timed script in [submission-checklist.md](submission-checklist.md). Render account access, a scoped live model key, public URL verification and the public YouTube upload remain pending.
 
 The source is published at [siddi7/relayproof](https://github.com/siddi7/relayproof), public on branch main. The reviewed export excludes the private prompt and agent instruction files, local databases, dependency caches and credentials. The expanded production-profile browser test passed the actual consent and grounded peer interaction using intercepted free-model inference. The first [public CI run](https://github.com/siddi7/relayproof/actions/runs/52755495721) passed installation, build, core tests and the earlier gates, then failed when Playwright's downloaded Chrome could not initialize its sandbox on the Linux runner. CI now selects Ubuntu 24.04's installed Google Chrome for the unmodified checker and browser tools; the rerun must be verified.
+
+The [second public CI run](https://github.com/siddi7/relayproof/actions/runs/52755949359) completed successfully at commit 35c1f100d5ccf4debdddedbb1eedec9a120d948b. It passed the official scripted-only conformance, all browser tests, both full browser diagnostics, benchmark, fixture release checks, audit, typecheck, lint and build. The official checker did not perform real inference. GitHub recognizes the repository as Apache-2.0. The Render connector is available but has not been connected; no public web service has been reported as deployed.
 
 ### Free-model gateway recovery and subtitled demo, 30 December 2026
 

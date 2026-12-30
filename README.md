@@ -2,11 +2,15 @@
 
 **Verify the behavior of agents you depend on.**
 
+**[Try the live RelayProof demo](https://relayproof-siddi7-web.onrender.com/)** · [Completed run and subtitled walkthrough](https://relayproof-siddi7-web.onrender.com/#replay) · [Passing CI run](https://github.com/siddi7/relayproof/actions/runs/52755949359)
+
 RelayProof is a research prototype for dependency-aware behavioral CI/CD on the Open Agentic Web. A provider can preserve a valid manifest and tool schema while changing its business behavior. RelayProof registers immutable artifacts, selects affected consumer contracts, evaluates version × wording pairs against independent deterministic oracles, and returns an evidence-backed release decision.
 
-![RelayProof landing page with versioned supplier evidence](docs/screenshots/landing-desktop.png)
+![Public RelayProof landing page with versioned supplier evidence](docs/screenshots/public-landing.png)
 
 All procurement, inventory and certification data is synthetic. The demonstration controls a participating consumer's adoption of a provider version.
+
+The public read-only demo runs on Render with PostgreSQL. Its current fixture decisions and recorded rehearsal are accessible without a model key. All five deployed sites passed the official scripted-only check. The browser runtime supports OpenRouter through its free-model selection; authenticated real-model conformance remains pending. [Public verification report](docs/results/public-release-verification.json) · [Official checker reports](docs/results/release-public/)
 
 ## Try the local demonstration
 

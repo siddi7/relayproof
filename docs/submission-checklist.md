@@ -4,7 +4,12 @@ Target deadline: 11 January 2027, 21:30 IST. Verify the [official rules](https:/
 
 ## Public deployment
 
-The repository contains a free-tier Render Blueprint (`render.yaml`) for one Node web service, two static peer sites and one PostgreSQL 17 database. Proposed service names and domains appear in the Blueprint; they are unverified until Render assigns the actual URLs.
+The repository contains a free-tier Render Blueprint (`render.yaml`) for one Node web service, two static peer sites and one PostgreSQL 17 database. The entrant provided Blueprint ID `exs-dcqkbbnlk1mc73bh9o90`. The assigned domains were verified by retrieving their manifests and checking the public deployment.
+
+- [Main public demo](https://relayproof-siddi7-web.onrender.com/)
+- [Supplier v1](https://relayproof-siddi7-supplier.onrender.com/v1/) · [v2](https://relayproof-siddi7-supplier.onrender.com/v2/) · [v3](https://relayproof-siddi7-supplier.onrender.com/v3/)
+- [Compliance peer](https://relayproof-siddi7-compliance.onrender.com/)
+- [Public verification evidence](results/public-release-verification.json) · [Five public scripted checker reports](results/release-public/)
 
 1. The reviewed source is published at [siddi7/relayproof](https://github.com/siddi7/relayproof).
 2. Open [Deploy RelayProof on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fsiddi7%2Frelayproof), sign in, and review all four resources. Confirm that the web service and database are Free, the two peers are static, and the total cost is zero before creating them.
@@ -48,11 +53,12 @@ Record the audio as a WAV or M4A file. Once the entrant's recording is available
 
 ## Submission materials
 
-- [ ] Actual public main website URL
-- [ ] Five public conformance reports, including real-model results
+- [x] Actual public main website URL
+- [x] Five public scripted conformance reports
+- [ ] Five public real-model checks
 - [ ] Public YouTube URL with the entrant narrating
 - [ ] Verify free judging access and availability through the end of judging
 - [ ] Review [Devpost description](devpost-draft.md) and update its status and links
 - [ ] Include the [landing screenshot](screenshots/landing-desktop.png), [completed-run screenshot](screenshots/completed-run.png) and [agent screenshot](screenshots/agent-desktop.png)
-- [ ] Confirm public source repository URL and license
+- [x] Confirm public source repository URL and license
 - [ ] Submit the completed entry only with the entrant's authorization
