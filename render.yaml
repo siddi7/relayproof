@@ -17,6 +17,7 @@ services:
     name: relayproof-siddi7-web
     runtime: node
     plan: free
+    autoDeployTrigger: "off"
     region: singapore
     buildCommand: npm ci --include=dev && npm run agent:build && npm run build
     startCommand: npm run start:production
@@ -36,6 +37,7 @@ services:
   - type: web
     name: relayproof-siddi7-supplier
     runtime: static
+    autoDeployTrigger: "off"
     buildCommand: npm ci --include=dev && npm run agent:build
     staticPublishPath: apps/supplier-peer/public
     envVars:
@@ -65,6 +67,7 @@ services:
   - type: web
     name: relayproof-siddi7-compliance
     runtime: static
+    autoDeployTrigger: "off"
     buildCommand: npm ci --include=dev && npm run agent:build
     staticPublishPath: apps/logistics-peer/public
     envVars:
