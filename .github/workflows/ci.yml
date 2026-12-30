@@ -1,0 +1,93 @@
+﻿name: RelayProof CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: relayproof
+          POSTGRES_USER: relayproof
+          POSTGRES_PASSWORD: relayproof_dev
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U relayproof" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://relayproof:relayproof_dev@127.0.0.1:54329/relayproof
+      RELAYPROOF_DB_TEST: "1"
+      RELAYPROOF_TOKEN: local-ci-fixture-token
+      RELAYPROOF_RUNNER_TOKEN: local-ci-browser-token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run agent:build
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Start local control plane and peers
+        run: |
+          npm run dev > /tmp/relayproof.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:4176/ready && exit 0
+            sleep 1
+          done
+          cat /tmp/relayproof.log
+          exit 1
+      - name: Fixture release gate
+        run: |
+          npm run relayproof -- verify --candidate v1 --mode fixture
+          npm run relayproof -- release check --candidate v1 --mode fixture
+          npm run relayproof -- verify --candidate v2 --mode fixture
+          set +e
+          npm run relayproof -- release check --candidate v2 --mode fixture
+          result=$?
+          set -e
+          test "$result" -eq 1
+          npm run relayproof -- verify --candidate v3 --mode fixture
+          npm run relayproof -- release check --candidate v3 --mode fixture
+      - name: Cross-origin artifacts
+        run: |
+          for version in v1 v2 v3; do
+            node upstream/agentic-web/skills/agentify-website/scripts/check_partner.mjs "http://localhost:4174/$version/supplier_$version" --origin http://127.0.0.1:4173
+          done
+          node upstream/agentic-web/skills/agentify-website/scripts/check_partner.mjs http://localhost:4175/logistics --origin http://127.0.0.1:4173
+      - name: Official scripted-only conformance
+        run: |
+          mkdir -p docs/results/ci
+          CHROME_PATH=$(node --input-type=module -e "import {chromium} from 'playwright'; console.log(chromium.executablePath())")
+          node upstream/agentic-web/conformance/check_site.mjs http://127.0.0.1:4173/ --local-site --scripted-only --chrome "$CHROME_PATH" --json > docs/results/ci/main.json
+          for version in v1 v2 v3; do
+            node upstream/agentic-web/conformance/check_site.mjs "http://localhost:4174/$version/" --local-site --scripted-only --chrome "$CHROME_PATH" --json > "docs/results/ci/$version.json"
+          done
+          node upstream/agentic-web/conformance/check_site.mjs http://localhost:4175/ --local-site --scripted-only --chrome "$CHROME_PATH" --json > docs/results/ci/logistics.json
+      - run: npm run test:browser
+      - run: npm run probe -- --full
+      - run: npm run probe -- --full --repair
+      - run: npm run benchmark
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-verification-evidence
+          path: |
+            benchmarks/results/
+            docs/screenshots/
+            test-results/
+            docs/results/ci/
+            /tmp/relayproof.log
+
+

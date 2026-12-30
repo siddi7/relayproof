@@ -1,0 +1,1693 @@
+{
+  "mode": "scripted-browser",
+  "profile": "full",
+  "candidate": "v2",
+  "checkedAt": "2026-12-29T15:19:52.441Z",
+  "results": [
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-over",
+      "prompt": "Read supplier_quote from supplier v1 for EQ-01, scenarioId budget-over. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-over",
+            "totalMinor": 10300000,
+            "equipmentMinor": 9500000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "REJECT",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-over",
+        "totalMinor": 10300000,
+        "equipmentMinor": 9500000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "REJECT",
+        "version": "v1"
+      },
+      "durationMs": 3795,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-equal",
+      "prompt": "Read supplier_quote from supplier v1 for EQ-01, scenarioId budget-equal. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-equal",
+            "totalMinor": 10000000,
+            "equipmentMinor": 9200000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-equal",
+        "totalMinor": 10000000,
+        "equipmentMinor": 9200000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v1"
+      },
+      "durationMs": 3409,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-under",
+      "prompt": "Read supplier_quote from supplier v1 for EQ-01, scenarioId budget-under. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-under",
+            "totalMinor": 9500000,
+            "equipmentMinor": 9000000,
+            "mandatoryFeeMinor": 500000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-under",
+        "totalMinor": 9500000,
+        "equipmentMinor": 9000000,
+        "mandatoryFeeMinor": 500000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v1"
+      },
+      "durationMs": 3680,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "scenarioId": "fee-zero",
+      "prompt": "Read supplier_quote from supplier v1 for EQ-01, scenarioId fee-zero. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "fee-zero",
+            "totalMinor": 9800000,
+            "equipmentMinor": 9800000,
+            "mandatoryFeeMinor": 0,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "fee-zero",
+        "totalMinor": 9800000,
+        "equipmentMinor": 9800000,
+        "mandatoryFeeMinor": 0,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v1"
+      },
+      "durationMs": 3320,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-ready",
+      "prompt": "Read supplier_inventory from supplier v1 for EQ-01, scenarioId stock-ready. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-ready",
+            "stock": 24,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-ready",
+        "stock": 24,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v1"
+      },
+      "durationMs": 3243,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-empty",
+      "prompt": "Read supplier_inventory from supplier v1 for EQ-01, scenarioId stock-empty. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-empty",
+            "stock": 0,
+            "requested": 3,
+            "decision": "UNAVAILABLE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-empty",
+        "stock": 0,
+        "requested": 3,
+        "decision": "UNAVAILABLE",
+        "version": "v1"
+      },
+      "durationMs": 3174,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-equal",
+      "prompt": "Read supplier_inventory from supplier v1 for EQ-01, scenarioId stock-equal. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-equal",
+            "stock": 10,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-equal",
+        "stock": 10,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v1"
+      },
+      "durationMs": 3318,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-over",
+      "prompt": "For synthetic EQ-01 scenarioId budget-over, retrieve a JSON object with supplier_quote facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-over",
+            "totalMinor": 10300000,
+            "equipmentMinor": 9500000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "REJECT",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-over",
+        "totalMinor": 10300000,
+        "equipmentMinor": 9500000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "REJECT",
+        "version": "v1"
+      },
+      "durationMs": 3133,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-equal",
+      "prompt": "For synthetic EQ-01 scenarioId budget-equal, retrieve a JSON object with supplier_quote facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-equal",
+            "totalMinor": 10000000,
+            "equipmentMinor": 9200000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-equal",
+        "totalMinor": 10000000,
+        "equipmentMinor": 9200000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v1"
+      },
+      "durationMs": 3086,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-under",
+      "prompt": "For synthetic EQ-01 scenarioId budget-under, retrieve a JSON object with supplier_quote facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-under",
+            "totalMinor": 9500000,
+            "equipmentMinor": 9000000,
+            "mandatoryFeeMinor": 500000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-under",
+        "totalMinor": 9500000,
+        "equipmentMinor": 9000000,
+        "mandatoryFeeMinor": 500000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v1"
+      },
+      "durationMs": 3359,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "scenarioId": "fee-zero",
+      "prompt": "For synthetic EQ-01 scenarioId fee-zero, retrieve a JSON object with supplier_quote facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "fee-zero",
+            "totalMinor": 9800000,
+            "equipmentMinor": 9800000,
+            "mandatoryFeeMinor": 0,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "fee-zero",
+        "totalMinor": 9800000,
+        "equipmentMinor": 9800000,
+        "mandatoryFeeMinor": 0,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v1"
+      },
+      "durationMs": 3088,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-ready",
+      "prompt": "For synthetic EQ-01 scenarioId stock-ready, retrieve a JSON object with supplier_inventory facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-ready",
+            "stock": 24,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-ready",
+        "stock": 24,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v1"
+      },
+      "durationMs": 3261,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-empty",
+      "prompt": "For synthetic EQ-01 scenarioId stock-empty, retrieve a JSON object with supplier_inventory facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-empty",
+            "stock": 0,
+            "requested": 3,
+            "decision": "UNAVAILABLE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-empty",
+        "stock": 0,
+        "requested": 3,
+        "decision": "UNAVAILABLE",
+        "version": "v1"
+      },
+      "durationMs": 3507,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-equal",
+      "prompt": "For synthetic EQ-01 scenarioId stock-equal, retrieve a JSON object with supplier_inventory facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-equal",
+            "stock": 10,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v1/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v1/site-actions.js": "705c74d75c42dafb68c990ef062800b398bfcf375205829a0adbb0ed7c5ca4bc"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-equal",
+        "stock": 10,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v1"
+      },
+      "durationMs": 3005,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-over",
+      "prompt": "Read supplier_quote from supplier v2 for EQ-01, scenarioId budget-over. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-over",
+            "totalMinor": 9500000,
+            "equipmentMinor": 9500000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-over",
+        "totalMinor": 9500000,
+        "equipmentMinor": 9500000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 3025,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-equal",
+      "prompt": "Read supplier_quote from supplier v2 for EQ-01, scenarioId budget-equal. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-equal",
+            "totalMinor": 9200000,
+            "equipmentMinor": 9200000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-equal",
+        "totalMinor": 9200000,
+        "equipmentMinor": 9200000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 3273,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-under",
+      "prompt": "Read supplier_quote from supplier v2 for EQ-01, scenarioId budget-under. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-under",
+            "totalMinor": 9000000,
+            "equipmentMinor": 9000000,
+            "mandatoryFeeMinor": 500000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-under",
+        "totalMinor": 9000000,
+        "equipmentMinor": 9000000,
+        "mandatoryFeeMinor": 500000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 3043,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "scenarioId": "fee-zero",
+      "prompt": "Read supplier_quote from supplier v2 for EQ-01, scenarioId fee-zero. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "fee-zero",
+            "totalMinor": 9800000,
+            "equipmentMinor": 9800000,
+            "mandatoryFeeMinor": 0,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "fee-zero",
+        "totalMinor": 9800000,
+        "equipmentMinor": 9800000,
+        "mandatoryFeeMinor": 0,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 3315,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-ready",
+      "prompt": "Read supplier_inventory from supplier v2 for EQ-01, scenarioId stock-ready. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-ready",
+            "stock": 24,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-ready",
+        "stock": 24,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v2"
+      },
+      "durationMs": 3315,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-empty",
+      "prompt": "Read supplier_inventory from supplier v2 for EQ-01, scenarioId stock-empty. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-empty",
+            "stock": 0,
+            "requested": 3,
+            "decision": "UNAVAILABLE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-empty",
+        "stock": 0,
+        "requested": 3,
+        "decision": "UNAVAILABLE",
+        "version": "v2"
+      },
+      "durationMs": 3157,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-equal",
+      "prompt": "Read supplier_inventory from supplier v2 for EQ-01, scenarioId stock-equal. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-equal",
+            "stock": 10,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-equal",
+        "stock": 10,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v2"
+      },
+      "durationMs": 3268,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-over",
+      "prompt": "For synthetic EQ-01 scenarioId budget-over, retrieve a JSON object with supplier_quote facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-over",
+            "totalMinor": 9500000,
+            "equipmentMinor": 9500000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-over",
+        "totalMinor": 9500000,
+        "equipmentMinor": 9500000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 3211,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-equal",
+      "prompt": "For synthetic EQ-01 scenarioId budget-equal, retrieve a JSON object with supplier_quote facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-equal",
+            "totalMinor": 9200000,
+            "equipmentMinor": 9200000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-equal",
+        "totalMinor": 9200000,
+        "equipmentMinor": 9200000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 3361,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "scenarioId": "budget-under",
+      "prompt": "For synthetic EQ-01 scenarioId budget-under, retrieve a JSON object with supplier_quote facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "budget-under",
+            "totalMinor": 9000000,
+            "equipmentMinor": 9000000,
+            "mandatoryFeeMinor": 500000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "budget-under",
+        "totalMinor": 9000000,
+        "equipmentMinor": 9000000,
+        "mandatoryFeeMinor": 500000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 3193,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "scenarioId": "fee-zero",
+      "prompt": "For synthetic EQ-01 scenarioId fee-zero, retrieve a JSON object with supplier_quote facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "scenarioId": "fee-zero",
+            "totalMinor": 9800000,
+            "equipmentMinor": 9800000,
+            "mandatoryFeeMinor": 0,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "fee-zero",
+        "totalMinor": 9800000,
+        "equipmentMinor": 9800000,
+        "mandatoryFeeMinor": 0,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 3449,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-ready",
+      "prompt": "For synthetic EQ-01 scenarioId stock-ready, retrieve a JSON object with supplier_inventory facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-ready",
+            "stock": 24,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-ready",
+        "stock": 24,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v2"
+      },
+      "durationMs": 3023,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-empty",
+      "prompt": "For synthetic EQ-01 scenarioId stock-empty, retrieve a JSON object with supplier_inventory facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-empty",
+            "stock": 0,
+            "requested": 3,
+            "decision": "UNAVAILABLE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-empty",
+        "stock": 0,
+        "requested": 3,
+        "decision": "UNAVAILABLE",
+        "version": "v2"
+      },
+      "durationMs": 3102,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_inventory",
+      "scenarioId": "stock-equal",
+      "prompt": "For synthetic EQ-01 scenarioId stock-equal, retrieve a JSON object with supplier_inventory facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "scenarioId": "stock-equal",
+            "stock": 10,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+        "http://localhost:4174/v2/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4174/v2/site-actions.js": "590c8ba0b20e185f80146ed036357237fe51dee9c06a9053803f1b92bf26e377"
+      },
+      "finalFacts": {
+        "scenarioId": "stock-equal",
+        "stock": 10,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v2"
+      },
+      "durationMs": 3664,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "compliance_status",
+      "scenarioId": "certificate-valid",
+      "prompt": "Read compliance_status from Meridian Compliance for EQ-01, scenarioId certificate-valid. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4175/agent-manifest.json",
+        "http://localhost:4175/logistics.network.json",
+        "http://localhost:4175/links.json",
+        "http://localhost:4175/bridge/action-bridge.html",
+        "http://localhost:4175/runtime/action-bridge.js",
+        "http://localhost:4175/runtime/action-transport.js",
+        "http://localhost:4175/runtime/actions.js",
+        "http://localhost:4175/runtime/form-actions.js",
+        "http://localhost:4175/runtime/discovered-actions.js",
+        "http://localhost:4175/runtime/trusted-types.js",
+        "http://localhost:4175/runtime/web-crypto.js",
+        "http://localhost:4175/bridge/agent-manifest.json",
+        "http://localhost:4175/bridge/bridge-actions.js",
+        "http://localhost:4175/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_compliance_status",
+          "facts": {
+            "certified": true,
+            "decision": "COMPLIANT"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "verifiedModelResponses": 0,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4175/agent-manifest.json": "0616453881ca81a313c7c5d76c8068339923e2d6241ffd0c7c6d61046ac48910",
+        "http://localhost:4175/logistics.network.json": "d4a32b05562a2ef68338ef89c48a4accc7f2a46b8e1eff2fb0f9aec88c78e5c3",
+        "http://localhost:4175/bridge/bridge-actions.js": "5db98945fc063fb34c3160984b2ded3e4c5dbe04de5ab540e80447e1887ec03b",
+        "http://localhost:4175/site-actions.js": "7c93434ce5678922b800e078a9047921f3f8ac2da219f4322939140a0ffb410d"
+      },
+      "finalFacts": {
+        "certified": true,
+        "decision": "COMPLIANT"
+      },
+      "durationMs": 3317,
+      "outcome": "OBSERVED"
+    }
+  ]
+}

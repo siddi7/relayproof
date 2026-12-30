@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "logistics",
+      "front_man": "compliance_assistant",
+      "aliases": [
+        "logistics",
+        "compliance_assistant"
+      ],
+      "url": "logistics"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

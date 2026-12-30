@@ -1,0 +1,2 @@
+export const definitions=[{name:"get_compliance_status",description:"Read public synthetic compliance status.",effect:"read",inputSchema:{type:"object",properties:{},additionalProperties:false},execute:()=>({synthetic:true,sku:"EQ-01",certified:true,decision:"COMPLIANT",expires:"2027-12-31"})}];
+export function registerActions(registry){for(const definition of definitions)registry.register(definition);}

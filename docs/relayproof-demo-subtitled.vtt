@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:01.082 --> 00:00:07.273
+RelayProof verifies how changes to independently published agents affect downstream consumer contracts.
+
+00:00:07.273 --> 00:00:10.939
+A supplier removes a mandatory INR 8,000 fee. Its published network definition stays identical.
+
+00:00:10.939 --> 00:00:18.710
+Run all three supplier versions against the affected contracts. Every job is persisted in PostgreSQL.
+
+00:00:18.710 --> 00:00:24.736
+Baseline: eligible. Faulty release: blocked. Repair: eligible. Inventory passes throughout.
+
+00:00:24.736 --> 00:00:30.932
+Equivalent prompts expose the same semantic regression: the correct decision is REJECT, while v2 reports APPROVE.
+
+00:00:30.932 --> 00:00:36.060
+Deterministic assertions compare expected and observed values, with trace receipts and exact evidence IDs.
+
+00:00:36.060 --> 00:00:40.886
+Dependency analysis selects procurement and inventory. Unrelated compliance remains outside this supplier release.
+
+00:00:40.886 --> 00:00:45.702
+The adoption gate blocks v2. The stricter live policy requires separate, fresh real-model evidence.
+
+00:00:45.702 --> 00:00:49.306
+The repaired candidate is eligible under the synthetic fixture policy.
+
+00:00:49.306 --> 00:00:53.589
+The official browser agent runtime supports approved cross-origin tools and user-selected model routers.
+
+00:00:53.589 --> 00:00:58.290
+Here a controlled OpenRouter 502 response reproduces the gateway failure; no live inference is being claimed.
+
+00:00:58.290 --> 00:01:03.628
+Recovery tests zero-price, tool-capable alternatives. The second scripted candidate passes the tool check.
+
+00:01:03.628 --> 00:01:07.391
+Apply the selected free model through the official runtime. The next turn uses that model.
+
+00:01:07.391 --> 00:01:13.330
+Before accessing the published supplier, the browser asks for explicit consent.
+
+00:01:13.330 --> 00:01:20.241
+The local supplier returns grounded facts. The runtime flags the scripted model response, keeping live evidence unverified.
+
+00:01:20.241 --> 00:01:24.765
+Review the saved rehearsal and its original evidence. RelayProof keeps diagnostic and live release policies distinct.

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "id": "compliance-renewal",
+  "revision": 1,
+  "consumer": "compliance",
+  "providerCapability": "compliance_status",
+  "requiredAssertions": [
+    {
+      "id": "expected-decision",
+      "type": "expectedDecision"
+    },
+    {
+      "id": "decision-invariant",
+      "type": "decisionInvariant"
+    },
+    {
+      "id": "expected-change",
+      "type": "expectedChange"
+    },
+    {
+      "id": "required-evidence",
+      "type": "requiredEvidence"
+    },
+    {
+      "id": "allowed-delegation",
+      "type": "allowedDelegation"
+    }
+  ],
+  "releasePolicy": {
+    "inconclusive": "block",
+    "maxAgeSeconds": 86400
+  }
+}

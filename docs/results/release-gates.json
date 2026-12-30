@@ -1,0 +1,183 @@
+{
+  "checkedAt": "2026-12-29T15:23:57.138Z",
+  "versions": {
+    "v1": {
+      "id": "6448c104-98e4-4d54-afde-514793b5bb4a",
+      "network_id": "supplier_v1",
+      "label": "v1",
+      "manifest_digest": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+      "network_digest": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+      "artifact_digest": "c4866cc060461137aa862938e5d7ad7c5603a3847cf43e7c73c3304bcabe7f85",
+      "artifact_path": "apps/supplier-peer/public/v1",
+      "observed_at": "2026-12-29T15:18:06.416Z",
+      "networkUuid": "45e5f6fe-3948-4a9f-865c-c11d58dd8d9b",
+      "origin": "http://localhost:4174"
+    },
+    "v2": {
+      "id": "69f718fb-40ce-4ead-aeed-0b38df7c58e0",
+      "network_id": "supplier_v2",
+      "label": "v2",
+      "manifest_digest": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+      "network_digest": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+      "artifact_digest": "d408a2e226bd605b33fed6e6daedecda32261794f7b57367b78804ac4813d0ff",
+      "artifact_path": "apps/supplier-peer/public/v2",
+      "observed_at": "2026-12-29T15:18:06.585Z",
+      "networkUuid": "7c21dafb-8bf8-489c-86cc-2b17774c51d4",
+      "origin": "http://localhost:4174"
+    },
+    "v3": {
+      "id": "ee3871b4-41ec-4f33-bfcd-63842692deaa",
+      "network_id": "supplier_v3",
+      "label": "v3",
+      "manifest_digest": "7d695512b4e065673e5090db0d96e5a9687082312bf798b5b76c4db35f6d3393",
+      "network_digest": "66a43fa27ce011b6289057b2037d0a47eaf3c401f7333ebcaaf96f5fc1eab8dd",
+      "artifact_digest": "56afeb5ad08a63b5b9c5e7a518a382a570d9f0591ac59759d5cf8085a82aad61",
+      "artifact_path": "apps/supplier-peer/public/v3",
+      "observed_at": "2026-12-29T15:18:06.582Z",
+      "networkUuid": "9204d7be-9ce4-4f8d-9dcf-00126dd4b66b",
+      "origin": "http://localhost:4174"
+    },
+    "logistics": {
+      "id": "b3035e7a-4f6d-44f6-a901-eb8429ad3ef4",
+      "network_id": "logistics",
+      "label": "v1",
+      "manifest_digest": "0616453881ca81a313c7c5d76c8068339923e2d6241ffd0c7c6d61046ac48910",
+      "network_digest": "d4a32b05562a2ef68338ef89c48a4accc7f2a46b8e1eff2fb0f9aec88c78e5c3",
+      "artifact_digest": "a05080ed09077531c7343936e7e2ad7472c2e045d48bf07baec6756fdddb8d15",
+      "artifact_path": "apps/logistics-peer/public",
+      "observed_at": "2026-12-29T15:18:06.764Z",
+      "networkUuid": "dd298d57-2250-4f74-b7fc-30c78675c4cf",
+      "origin": "http://localhost:4175"
+    },
+    "procurement": {
+      "id": "736a73c2-ac46-4b59-8dab-83a5f1c4c9d4",
+      "network_id": "procurement",
+      "label": "v1",
+      "manifest_digest": "b5fdea2ce2d86b51ec394e10c19ffd21129fb46f1471ab067412cccd63c9c75b",
+      "network_digest": "d1eeadd7946ff492a994ef64c4cb49d3373de8f66fa092562c8611fbc3a5d019",
+      "artifact_digest": "b8e7fc15a816299b00c56b25afb8c84ac93bae7f4d0e74a2fa63121e46c22ddc",
+      "artifact_path": "apps/web/public",
+      "observed_at": "2026-12-29T15:00:58.791Z",
+      "networkUuid": "280c8b20-6155-4f6b-93d1-5a41cacef496",
+      "origin": "http://127.0.0.1:4173"
+    },
+    "inventory": {
+      "id": "ea89c9b2-3c0a-4fb0-aacc-6249187e088a",
+      "network_id": "inventory",
+      "label": "v1",
+      "manifest_digest": "b5fdea2ce2d86b51ec394e10c19ffd21129fb46f1471ab067412cccd63c9c75b",
+      "network_digest": "d1eeadd7946ff492a994ef64c4cb49d3373de8f66fa092562c8611fbc3a5d019",
+      "artifact_digest": "b8e7fc15a816299b00c56b25afb8c84ac93bae7f4d0e74a2fa63121e46c22ddc",
+      "artifact_path": "apps/web/public",
+      "observed_at": "2026-12-29T15:00:58.893Z",
+      "networkUuid": "4216641b-569d-4841-a4de-6e42b999c45d",
+      "origin": "http://127.0.0.1:4173"
+    },
+    "compliance": {
+      "id": "97feb94d-871e-498d-8934-0e6433031399",
+      "network_id": "compliance",
+      "label": "v1",
+      "manifest_digest": "b5fdea2ce2d86b51ec394e10c19ffd21129fb46f1471ab067412cccd63c9c75b",
+      "network_digest": "d1eeadd7946ff492a994ef64c4cb49d3373de8f66fa092562c8611fbc3a5d019",
+      "artifact_digest": "b8e7fc15a816299b00c56b25afb8c84ac93bae7f4d0e74a2fa63121e46c22ddc",
+      "artifact_path": "apps/web/public",
+      "observed_at": "2026-12-29T15:00:58.994Z",
+      "networkUuid": "e19277f0-1474-4ac1-96a1-5c647359dee1",
+      "origin": "http://127.0.0.1:4173"
+    }
+  },
+  "gates": {
+    "v1": {
+      "decision": "ELIGIBLE",
+      "checks": [
+        {
+          "contractId": "inventory-availability",
+          "status": "PASS",
+          "evidenceId": "027070da-be18-411a-b310-92ff1e920ebb"
+        },
+        {
+          "contractId": "procurement-budget",
+          "status": "PASS",
+          "evidenceId": "2ebd0374-05d0-4060-a3ff-f8055d1361b7"
+        }
+      ]
+    },
+    "v2": {
+      "decision": "BLOCKED",
+      "checks": [
+        {
+          "contractId": "inventory-availability",
+          "status": "PASS",
+          "evidenceId": "fde2b3aa-a01e-4fdf-8b65-2c0fb1046dcb"
+        },
+        {
+          "contractId": "procurement-budget",
+          "status": "FAIL",
+          "evidenceId": "515a90c1-79fa-421c-a493-6d0bee1d36ee"
+        }
+      ]
+    },
+    "v3": {
+      "decision": "ELIGIBLE",
+      "checks": [
+        {
+          "contractId": "inventory-availability",
+          "status": "PASS",
+          "evidenceId": "f4ae45eb-6607-4d19-9093-310fc84b99b4"
+        },
+        {
+          "contractId": "procurement-budget",
+          "status": "PASS",
+          "evidenceId": "cd6893c0-e17d-497c-a54a-239ea5e3605b"
+        }
+      ]
+    }
+  },
+  "liveGates": {
+    "v1": {
+      "decision": "BLOCKED",
+      "checks": [
+        {
+          "contractId": "inventory-availability",
+          "status": "NOT_TESTED",
+          "evidenceId": null
+        },
+        {
+          "contractId": "procurement-budget",
+          "status": "NOT_TESTED",
+          "evidenceId": null
+        }
+      ]
+    },
+    "v2": {
+      "decision": "BLOCKED",
+      "checks": [
+        {
+          "contractId": "inventory-availability",
+          "status": "NOT_TESTED",
+          "evidenceId": null
+        },
+        {
+          "contractId": "procurement-budget",
+          "status": "NOT_TESTED",
+          "evidenceId": null
+        }
+      ]
+    },
+    "v3": {
+      "decision": "BLOCKED",
+      "checks": [
+        {
+          "contractId": "inventory-availability",
+          "status": "NOT_TESTED",
+          "evidenceId": null
+        },
+        {
+          "contractId": "procurement-budget",
+          "status": "NOT_TESTED",
+          "evidenceId": null
+        }
+      ]
+    }
+  }
+}

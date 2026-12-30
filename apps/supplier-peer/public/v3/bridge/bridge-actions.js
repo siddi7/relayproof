@@ -1,0 +1,2 @@
+import {definitions} from "../site-actions.js";
+export function registerActions(registry){for(const definition of definitions) registry.register({...definition,availability:"bridge",callerOrigins:["http://127.0.0.1:4173"]});}

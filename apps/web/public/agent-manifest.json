@@ -1,0 +1,79 @@
+{
+  "brand": "RelayProof",
+  "networks": [
+    {
+      "name": "relayproof",
+      "front_man": "relay_assistant",
+      "hocon": "./relayproof.network.json",
+      "description": "Inspect versioned behavior contracts and release evidence, and ask approved synthetic supplier and compliance peers.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "List the active behavioral contracts.",
+        "Check the supplier v2 equipment quote against the INR 100,000 budget.",
+        "What is the synthetic compliance status?",
+        "Place an order for equipment."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:4174",
+    "http://localhost:4175"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only named peer origins after visitor approval."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "relayproof",
+    "front_man": "relay_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#16796f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "relayproof",
+        "front_man": "relay_assistant",
+        "aliases": [
+          "relayproof",
+          "relay_assistant"
+        ],
+        "url": "relayproof"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_contracts",
+      "get_evidence"
+    ]
+  }
+}

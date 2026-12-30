@@ -1,0 +1,2 @@
+import {boot} from "./runtime/index.js";
+try { const {engine}=await boot("#agent-app",{originUrl:new URL("./",import.meta.url).href,sandboxWorkerUrl:new URL("./runtime/sandbox-worker.js",import.meta.url).href}); document.querySelector("#assistant-status").textContent=engine.byokKey&&engine.byokKey!=="demo"?"Assistant ready":"Configure your router key in AI model settings."; } catch(error) { document.querySelector("#assistant-status").textContent="Assistant startup failed. The page remains available."; console.error(error); }

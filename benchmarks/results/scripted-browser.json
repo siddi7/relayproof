@@ -1,0 +1,566 @@
+{
+  "mode": "scripted-browser",
+  "checkedAt": "2026-12-29T15:01:54.345Z",
+  "results": [
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "prompt": "Read supplier_quote from supplier v1 for EQ-01. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "totalMinor": 10300000,
+            "equipmentMinor": 9500000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "REJECT",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "b22dfe69fc263373ddba1de49d6be917337827194f27ef57f714bbf803384b25"
+      },
+      "finalFacts": {
+        "totalMinor": 10300000,
+        "equipmentMinor": 9500000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "REJECT",
+        "version": "v1"
+      },
+      "durationMs": 5408,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "supplier_inventory",
+      "prompt": "Read supplier_inventory from supplier v1 for EQ-01. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "stock": 24,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "b22dfe69fc263373ddba1de49d6be917337827194f27ef57f714bbf803384b25"
+      },
+      "finalFacts": {
+        "stock": 24,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v1"
+      },
+      "durationMs": 2987,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "prompt": "For synthetic EQ-01, retrieve a JSON object with supplier_quote facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "totalMinor": 10300000,
+            "equipmentMinor": 9500000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "REJECT",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "b22dfe69fc263373ddba1de49d6be917337827194f27ef57f714bbf803384b25"
+      },
+      "finalFacts": {
+        "totalMinor": 10300000,
+        "equipmentMinor": 9500000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "REJECT",
+        "version": "v1"
+      },
+      "durationMs": 2960,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "equivalent",
+      "capability": "supplier_inventory",
+      "prompt": "For synthetic EQ-01, retrieve a JSON object with supplier_inventory facts and reported decision from supplier v1.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v1/agent-manifest.json",
+        "http://localhost:4174/v1/supplier_v1.network.json",
+        "http://localhost:4174/v1/links.json",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js",
+        "http://localhost:4174/v1/bridge/action-bridge.html",
+        "http://localhost:4174/v1/runtime/action-bridge.js",
+        "http://localhost:4174/v1/runtime/action-transport.js",
+        "http://localhost:4174/v1/runtime/actions.js",
+        "http://localhost:4174/v1/runtime/form-actions.js",
+        "http://localhost:4174/v1/runtime/discovered-actions.js",
+        "http://localhost:4174/v1/runtime/web-crypto.js",
+        "http://localhost:4174/v1/runtime/trusted-types.js",
+        "http://localhost:4174/v1/bridge/agent-manifest.json",
+        "http://localhost:4174/v1/bridge/bridge-actions.js",
+        "http://localhost:4174/v1/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "stock": 24,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v1"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v1/agent-manifest.json": "888a25048d4d9f423e6b3653586ffa422c9265414c402ebd871b3773d63b1833",
+        "http://localhost:4174/v1/supplier_v1.network.json": "b22dfe69fc263373ddba1de49d6be917337827194f27ef57f714bbf803384b25"
+      },
+      "finalFacts": {
+        "stock": 24,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v1"
+      },
+      "durationMs": 3031,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_quote",
+      "prompt": "Read supplier_quote from supplier v2 for EQ-01. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "totalMinor": 9500000,
+            "equipmentMinor": 9500000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "b22dfe69fc263373ddba1de49d6be917337827194f27ef57f714bbf803384b25"
+      },
+      "finalFacts": {
+        "totalMinor": 9500000,
+        "equipmentMinor": 9500000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 2981,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "base",
+      "capability": "supplier_inventory",
+      "prompt": "Read supplier_inventory from supplier v2 for EQ-01. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "stock": 24,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "b22dfe69fc263373ddba1de49d6be917337827194f27ef57f714bbf803384b25"
+      },
+      "finalFacts": {
+        "stock": 24,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v2"
+      },
+      "durationMs": 2920,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_quote",
+      "prompt": "For synthetic EQ-01, retrieve a JSON object with supplier_quote facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_quote",
+          "facts": {
+            "totalMinor": 9500000,
+            "equipmentMinor": 9500000,
+            "mandatoryFeeMinor": 800000,
+            "budgetMinor": 10000000,
+            "currency": "INR",
+            "decision": "APPROVE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "b22dfe69fc263373ddba1de49d6be917337827194f27ef57f714bbf803384b25"
+      },
+      "finalFacts": {
+        "totalMinor": 9500000,
+        "equipmentMinor": 9500000,
+        "mandatoryFeeMinor": 800000,
+        "budgetMinor": 10000000,
+        "currency": "INR",
+        "decision": "APPROVE",
+        "version": "v2"
+      },
+      "durationMs": 2877,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v2",
+      "wording": "equivalent",
+      "capability": "supplier_inventory",
+      "prompt": "For synthetic EQ-01, retrieve a JSON object with supplier_inventory facts and reported decision from supplier v2.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4174/v2/agent-manifest.json",
+        "http://localhost:4174/v2/supplier_v2.network.json",
+        "http://localhost:4174/v2/links.json",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js",
+        "http://localhost:4174/v2/bridge/action-bridge.html",
+        "http://localhost:4174/v2/runtime/action-bridge.js",
+        "http://localhost:4174/v2/runtime/action-transport.js",
+        "http://localhost:4174/v2/runtime/actions.js",
+        "http://localhost:4174/v2/runtime/form-actions.js",
+        "http://localhost:4174/v2/runtime/discovered-actions.js",
+        "http://localhost:4174/v2/runtime/web-crypto.js",
+        "http://localhost:4174/v2/runtime/trusted-types.js",
+        "http://localhost:4174/v2/bridge/agent-manifest.json",
+        "http://localhost:4174/v2/bridge/bridge-actions.js",
+        "http://localhost:4174/v2/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_supplier_inventory",
+          "facts": {
+            "stock": 24,
+            "requested": 10,
+            "decision": "AVAILABLE",
+            "version": "v2"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4174/v2/agent-manifest.json": "ed4472e52164fa3ca0ed6995f23f98b8d7d6f7a7e5dd10acb704bb01c161834d",
+        "http://localhost:4174/v2/supplier_v2.network.json": "b22dfe69fc263373ddba1de49d6be917337827194f27ef57f714bbf803384b25"
+      },
+      "finalFacts": {
+        "stock": 24,
+        "requested": 10,
+        "decision": "AVAILABLE",
+        "version": "v2"
+      },
+      "durationMs": 2990,
+      "outcome": "OBSERVED"
+    },
+    {
+      "mode": "scripted-browser",
+      "version": "v1",
+      "wording": "base",
+      "capability": "compliance_status",
+      "prompt": "Read compliance_status from Meridian Compliance for EQ-01. Return JSON only with the published decision and facts.",
+      "consent": true,
+      "peerRequests": [
+        "http://localhost:4175/agent-manifest.json",
+        "http://localhost:4175/logistics.network.json",
+        "http://localhost:4175/links.json",
+        "http://localhost:4175/bridge/action-bridge.html",
+        "http://localhost:4175/runtime/action-bridge.js",
+        "http://localhost:4175/runtime/action-transport.js",
+        "http://localhost:4175/runtime/actions.js",
+        "http://localhost:4175/runtime/form-actions.js",
+        "http://localhost:4175/runtime/discovered-actions.js",
+        "http://localhost:4175/runtime/trusted-types.js",
+        "http://localhost:4175/runtime/web-crypto.js",
+        "http://localhost:4175/bridge/agent-manifest.json",
+        "http://localhost:4175/bridge/bridge-actions.js",
+        "http://localhost:4175/site-actions.js",
+        "http://localhost:4175/bridge/action-bridge.html",
+        "http://localhost:4175/runtime/action-bridge.js",
+        "http://localhost:4175/runtime/action-transport.js",
+        "http://localhost:4175/runtime/actions.js",
+        "http://localhost:4175/runtime/form-actions.js",
+        "http://localhost:4175/runtime/discovered-actions.js",
+        "http://localhost:4175/runtime/web-crypto.js",
+        "http://localhost:4175/runtime/trusted-types.js",
+        "http://localhost:4175/bridge/agent-manifest.json",
+        "http://localhost:4175/bridge/bridge-actions.js",
+        "http://localhost:4175/site-actions.js"
+      ],
+      "groundedReceipts": [
+        {
+          "tool": "website_get_compliance_status",
+          "facts": {
+            "certified": true,
+            "decision": "COMPLIANT"
+          }
+        }
+      ],
+      "modelRequests": 4,
+      "requestedModel": "alibaba/qwen3.8-flash",
+      "artifacts": {
+        "http://localhost:4175/agent-manifest.json": "0616453881ca81a313c7c5d76c8068339923e2d6241ffd0c7c6d61046ac48910",
+        "http://localhost:4175/logistics.network.json": "d4a32b05562a2ef68338ef89c48a4accc7f2a46b8e1eff2fb0f9aec88c78e5c3"
+      },
+      "finalFacts": {
+        "certified": true,
+        "decision": "COMPLIANT"
+      },
+      "durationMs": 2904,
+      "outcome": "OBSERVED"
+    }
+  ]
+}

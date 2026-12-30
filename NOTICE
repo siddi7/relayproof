@@ -1,0 +1,12 @@
+﻿RelayProof
+Copyright 2026 RelayProof contributors
+
+The browser runtime and agentify build/bridge artifacts are derived from
+Cognizant AI Labs' agentic-web repository, Apache License 2.0:
+https://github.com/cognizant-ai-labs/agentic-web
+Pinned commit: c1083748806d7c1d84fea06e85142630c39f73cb
+The reference runtime is based on nsdeploy commit 53a787c (2026-11-11).
+The unchanged upstream runtime retains its LICENSE.txt and README.md in each
+published site. See docs/upstream.md for provenance.
+
+Synthetic scenario data and application code are licensed Apache-2.0.
