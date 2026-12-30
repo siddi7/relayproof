@@ -12,7 +12,7 @@ Open the [local landing page](http://127.0.0.1:4173/) after starting the project
 
 ## Human-narrated video outline (target 1:55)
 
-The [updated demonstration with burned-in subtitles](relayproof-demo-subtitled.webm) includes the landing page, fresh fixture rehearsal, four-cell comparison, assertions, dependency graph, release center, OpenRouter gateway-recovery simulation, approved local browser peer call and saved evidence. [WebVTT captions](relayproof-demo-subtitled.vtt) are provided for narration and editing. The gateway and inference responses are scripted in this capture, while browser execution, tool calls and PostgreSQL jobs are actual local actions.
+The [updated 90-second demonstration with burned-in subtitles](relayproof-demo-subtitled.webm) includes the landing page, fresh fixture rehearsal, four-cell comparison, assertions, dependency graph, release center, a controlled gateway failure and same-model INTELLECT-4 tool-call check, approved local browser peer call and saved evidence. [WebVTT captions](relayproof-demo-subtitled.vtt) are provided for narration and editing. The gateway and inference responses are scripted in this capture, while browser execution, tool calls and PostgreSQL jobs are actual local actions.
 
 The [local recording](demo-walkthrough.webm) contains 47.8 seconds of actual browser footage at 1440 × 900. It is silent and can be used for the entrant's voice-over. The following narration matches that shorter cut.
 

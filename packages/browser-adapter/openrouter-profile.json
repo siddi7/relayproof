@@ -1,0 +1,5 @@
+{
+  "router": "https://openrouter.ai/api/v1",
+  "model": "prime-intellect/intellect-4:free",
+  "label": "INTELLECT-4 Free"
+}

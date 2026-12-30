@@ -21,7 +21,7 @@ The public production entry point binds the real web service, serves the compile
 
 ## Official checker
 
-Set the three origin variables to the actual assigned HTTPS domains. The production build defaults to OpenRouter's free router. Use a locally configured, scoped free-model credential for the official checker. On Windows with installed Chrome, set `CHROME_PATH` to its executable.
+Set the three origin variables to the actual assigned HTTPS domains. The production build pins OpenRouter's `prime-intellect/intellect-4:free` profile. Use a locally configured, scoped free-model credential for the official checker. On Windows with installed Chrome, set `CHROME_PATH` to its executable.
 
 ```powershell
 # Set RELAYPROOF_WEB_ORIGIN, RELAYPROOF_SUPPLIER_ORIGIN and
@@ -36,18 +36,18 @@ The command tests all five sites, saves each actual JSON report under `docs/resu
 
 On Windows, `powershell -ExecutionPolicy Bypass -File scripts/set-conformance-key.ps1` prompts for a masked OpenRouter key and stores it encrypted with Windows DPAPI under the ignored `.local` directory. Run `scripts/check-public.ps1` under the same Windows account with the actual `-WebOrigin`, `-SupplierOrigin` and `-ComplianceOrigin` values. The checker uses the decrypted credential in the process environment and clears it on exit. No key is committed or printed.
 
-## Your 84-second narration
+## Your 90-second narration
 
 Play the [subtitled recording](relayproof-demo-subtitled.webm) while recording your voice. The script below follows its actual sequence and can be read naturally. The [editable captions](relayproof-demo-subtitled.vtt) provide exact timings.
 
 | Time | Entrant narration |
 |---|---|
 | 0:00–0:11 | I'm presenting RelayProof, behavioral CI/CD for the Open Agentic Web. Here a supplier drops an eight-thousand-rupee fee, while its published network definition remains identical. |
-| 0:11–0:25 | I run the same contracts against three supplier versions. Each job saves actual evidence in PostgreSQL. The baseline is eligible, the faulty release is blocked, and the repair is eligible. |
-| 0:25–0:36 | Both prompt wordings reveal the same wrong approval. The independent oracle expects one lakh three thousand rupees, above budget. Every assertion has evidence. |
-| 0:36–0:49 | Dependency analysis selects procurement and inventory and leaves unrelated compliance outside the update. The fixture gate accepts the repair. The live policy requires separate evidence. |
-| 0:49–1:08 | The official browser runtime supports approved external agents. This controlled simulation shows a gateway failure, then checks other free tool-capable models and applies the passing option. |
-| 1:08–1:24 | The browser requests consent before contacting the supplier. The tool returns actual local synthetic facts. Scripted inference is labelled throughout. Review the completed run to see the original decisions and evidence. |
+| 0:11–0:29 | I run the same contracts against three supplier versions. Each job saves actual evidence in PostgreSQL. The baseline is eligible, the faulty release is blocked, and the repair is eligible. |
+| 0:29–0:41 | Both prompt wordings reveal the same wrong approval. The independent oracle expects one lakh three thousand rupees, above budget. Every assertion has evidence. |
+| 0:41–0:54 | Dependency analysis selects procurement and inventory and leaves unrelated compliance outside the update. The fixture gate accepts the repair. The live policy requires separate evidence. |
+| 0:54–1:13 | The official browser runtime supports approved external agents. This controlled simulation shows a gateway failure, then tests tool calling on the same pinned INTELLECT-4 Free model. |
+| 1:13–1:30 | The browser requests consent before contacting the supplier. The tool returns actual local synthetic facts. Scripted inference is labelled throughout. Review the completed run to see the original decisions and evidence. |
 
 Record the audio as a WAV or M4A file. Once the entrant's recording is available, combine it with the browser video, review the synchronized narration and subtitles, upload the final video publicly to YouTube and record its actual URL. Keep the recording under two minutes.
 

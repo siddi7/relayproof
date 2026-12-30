@@ -1,9 +1,9 @@
 import { chromium } from "playwright";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 const origin = "http://127.0.0.1:4173";
-const free = "google/gemma-4-31b-it:free";
-const unavailable = "google/gemma-4-26b-a4b-it:free";
+const profile=JSON.parse(await readFile(new URL("../packages/browser-adapter/openrouter-profile.json",import.meta.url),"utf8"));
+const free=profile.model;
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH||undefined});
 const size = {width:1440,height:900};
 const context = await browser.newContext({viewport:size,recordVideo:{dir:".local/capture-tools",size}});
@@ -13,6 +13,7 @@ const subtitles = [];
 const pause = ms => page.waitForTimeout(ms);
 const button = name => page.getByRole("button",{name,exact:true});
 let quote;
+let connectionFailed=false;
 
 // The recording uses genuine local browser execution and synthetic inference.
 // No real key, remote model request or third-party page is involved.
@@ -23,11 +24,11 @@ await page.route("**/*",async route=>{
   if(url.origin!=="https://openrouter.ai")return route.abort();
   const cors={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization, content-type","Access-Control-Allow-Methods":"POST,GET,OPTIONS","Access-Control-Expose-Headers":"X-Nsdeploy-LLM-Route"};
   if(request.method()==="OPTIONS")return route.fulfill({status:204,headers:cors});
-  if(url.pathname.endsWith("/models"))return route.fulfill({headers:cors,json:{data:[free,unavailable,"openrouter/free"].map(id=>({id,pricing:{prompt:"0",completion:"0"},supported_parameters:["tools"]}))}});
+  if(url.pathname.endsWith("/models"))return route.fulfill({headers:cors,json:{data:[free].map(id=>({id,pricing:{prompt:"0",completion:"0"},supported_parameters:["tools"]}))}});
   if(!url.pathname.endsWith("/chat/completions"))return route.abort();
   const body=request.postDataJSON();
-  if(body.model==="openrouter/free")return route.fulfill({status:502,headers:cors});
-  if(body.model===unavailable)return route.fulfill({status:503,headers:cors});
+  if(body.model!==free)return route.abort();
+  if(!connectionFailed){connectionFailed=true;return route.fulfill({status:502,headers:cors});}
   if(body.tools?.some(t=>t.function.name==="relayproof_connection_check")){
     return route.fulfill({headers:cors,json:{model:free,choices:[{message:{role:"assistant",tool_calls:[{function:{name:"relayproof_connection_check",arguments:"{}"}}]}}]}});
   }
@@ -107,16 +108,15 @@ try{
   await pause(4000);
   await button("Model settings").click();
   await page.locator("#ns-key").fill("sk-or-recording-fixture-canary");
-  await button("Use automatic free router").click();
   await button("Test free connection").click();
   await page.getByText(/HTTP 502 \(Bad Gateway\)/).waitFor();
   await caption("Here a controlled OpenRouter 502 response reproduces the gateway failure; no live inference is being claimed.",true);
   await pause(4500);
-  await button("Find working free model").click();
-  await page.getByText(/Tool-calling check passed/).waitFor();
-  await caption("Recovery tests zero-price, tool-capable alternatives. The second scripted candidate passes the tool check.",true);
+  await button("Test tool calling").click();
+  await page.getByText(/INTELLECT-4 tool-calling check passed/).waitFor();
+  await caption("The controlled retry checks the exact same free model, INTELLECT-4, for tool calling. No alternate model is selected.",true);
   await pause(4500);
-  await Promise.all([page.waitForEvent("load"),button("Apply free model").click()]);
+  await Promise.all([page.waitForEvent("load"),button("Apply INTELLECT-4").click()]);
   await page.locator("#ns-input").waitFor();
   await caption("Apply the selected free model through the official runtime. The next turn uses that model.",true);
   await pause(3500);

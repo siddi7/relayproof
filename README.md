@@ -45,7 +45,7 @@ The browser runtime is the pinned upstream OAW Profile 0.3 reference. In Agent w
 
 ### OpenRouter and agent automation
 
-Open [Agent workspace](http://127.0.0.1:4173/#assistant) and select **Model settings**. Connect with OpenRouter or enter an OpenRouter key in the runtime's password field. Choose **Use automatic free router**, select **Test free connection**, and choose **Apply free model** to apply the setting. A selected named `:free` model can also be tested. If the gateway returns an HTTP 502, 503 or 504, choose **Gateway recovery** and **Find working free model**. The recovery action checks the current public model catalog and tests up to three other zero-price tool-capable models with a synthetic tool call. Apply the first passing model. Free-provider availability can change between calls.
+Open [Agent workspace](http://127.0.0.1:4173/#assistant), select **Model settings**, and connect OpenRouter or enter an OpenRouter key in the runtime's password field. RelayProof pins `prime-intellect/intellect-4:free` for OpenRouter. Select **Test free connection** or **Test tool calling**, then **Apply INTELLECT-4**. The previous OpenRouter setup in the current browser tab is migrated to the pinned model. A gateway or rate-limit failure is reported directly; retry the same model when the provider is available. [Model details](https://openrouter.ai/prime-intellect/intellect-4:free)
 
 Use **Explain the v2 gate** or **List contracts** to ask the assistant about current evidence. The supplier prompt opens the runtime's peer-consent card before contact.
 
@@ -55,7 +55,7 @@ npm run agent:check
 npm run agent:live
 ```
 
-The first command automates the browser's setup, simulated free-provider errors, approved peer execution, declined consent and standalone runtime loading. The second executes a bounded real free-model diagnostic of the local contract-list tool, with at most four completion attempts and an ephemeral browser context. It reports status and whether the tool grounded the response. It needs a locally configured credential and never writes a release verification. Set `RELAYPROOF_FREE_MODEL` for an explicit free model. On Windows, set `CHROME_PATH` to an installed Chrome executable if Playwright Chromium is absent.
+The first command automates the browser's setup, simulated free-provider errors, approved peer execution, declined consent and standalone runtime loading. The second executes a bounded real INTELLECT-4 Free diagnostic of the local contract-list tool, with at most four completion attempts and an ephemeral browser context. It reports status and whether the tool grounded the response. It needs a locally configured credential and never writes a release verification. On Windows, set `CHROME_PATH` to an installed Chrome executable if Playwright Chromium is absent.
 
 The [subtitled browser walkthrough](docs/relayproof-demo-subtitled.webm) shows the fixture release sequence, current assertions, dependency graph, and controlled gateway and consent flow. The recording includes explicit scripted-inference captions. Separate [WebVTT subtitles](docs/relayproof-demo-subtitled.vtt) are available for editing.
 

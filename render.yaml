@@ -6,6 +6,8 @@ envVarGroups:
         value: "22.23.2"
       - key: RELAYPROOF_ROUTER_PROFILE
         value: openrouter-free
+      - key: RELAYPROOF_DEFAULT_FREE_MODEL
+        value: prime-intellect/intellect-4:free
       - key: RELAYPROOF_WEB_ORIGIN
         value: https://relayproof-siddi7-web.onrender.com
       - key: RELAYPROOF_SUPPLIER_ORIGIN

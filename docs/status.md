@@ -2,6 +2,16 @@
 
 ## Local milestones
 
+### Pinned INTELLECT-4 Free model, 31 December 2026
+
+The GitHub failure email was rechecked against the actual runs. The only failed run remains 52755495721; the replacement run 52755949359 completed successfully. The public Render readiness and fixture decisions were healthy before the model update. The deployed model on the main and peer networks was `openrouter/free`.
+
+OpenRouter's public catalog returned `prime-intellect/intellect-4:free` with zero prompt and completion prices and tool support. The shared profile is `packages/browser-adapter/openrouter-profile.json`. The generated site entry migrates older OpenRouter tab settings and pins the provider URL and model when a key is applied. The UI provides same-model text and tool diagnostics, with no alternative-model search. The public Blueprint, official real-model preflight, live smoke script and scoped live browser worker use the same profile. The release broker's live context includes the exact pinned model; historical live contexts cannot satisfy it.
+
+The eight local browser tests passed, including a simulated HTTP 502 that never triggered another model, migration of an older automatic router setup and actual browser peer consent/grounding. All 19 core/PostgreSQL tests, typecheck, lint and the official network builds passed. The revised subtitled recording was captured with a controlled failure and same-model tool reply; playback verified at 1440 × 900, 89.64 seconds.
+
+Authenticated inference still requires the entrant's scoped OpenRouter credential. No key is available in the secure local credential file. Public deployment verification for the new model must be recorded after Render has rebuilt all three services.
+
 ### Public deployment verification, 30 December 2026
 
 The entrant supplied Render Blueprint ID `exs-dcqkbbnlk1mc73bh9o90`. The actual [public website](https://relayproof-siddi7-web.onrender.com/) and both peer origins served their expected manifests over HTTPS. The PostgreSQL readiness endpoint returned 200 and ready. The public fixture preview returned v1 ELIGIBLE (10,300,000 paise), v2 BLOCKED (9,500,000 paise) and v3 ELIGIBLE (10,300,000 paise). The public demo mutation was rejected with HTTP 403. Manifest and network CORS were present; the sandbox worker CSP was present.

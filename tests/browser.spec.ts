@@ -1,20 +1,22 @@
 import {test,expect,type Page,type Route} from "@playwright/test";
 import {mkdir} from "node:fs/promises";
+import profile from "../packages/browser-adapter/openrouter-profile.json" with {type:"json"};
 const appOrigin="http://127.0.0.1:4173";
 const peerOrigin="http://localhost:4174";
 const routerOrigin="https://api.otari.ai";
 const fixtureKey="fixture-test-token-not-a-real-key";
-test("agent automation: OpenRouter checks the selected free model and reports provider errors",async({page})=>{
+const pinned=profile.model;
+test("agent automation: exact INTELLECT-4 connection reports provider errors",async({page})=>{
   const fakeKey="sk-or-relayproof-test-canary";
-  const calls:{url:string; model:string}[]=[];
+  const calls:string[]=[];
   let status=429;
   await page.route("https://openrouter.ai/**",async route=>{
     if(route.request().method()==="POST"){
       expect(route.request().headers().authorization).toBe("Bearer "+fakeKey);
-      calls.push({url:route.request().url(),model:route.request().postDataJSON().model});
-      return route.fulfill({status,json:status===200?{model:"fixture:free",choices:[{message:{role:"assistant",content:"OK"}}]}:{error:{message:"test limit"}}});
+      calls.push(route.request().postDataJSON().model);
+      return route.fulfill({status,json:status===200?{model:pinned,choices:[{message:{role:"assistant",content:"OK"}}]}:{error:{message:"test limit"}}});
     }
-    return route.fulfill({json:{data:[]}});
+    return route.fulfill({json:{data:[{id:pinned}]}});
   });
   await page.goto("/#assistant");
   const testButton=page.getByRole("button",{name:"Test free connection"});
@@ -24,47 +26,50 @@ test("agent automation: OpenRouter checks the selected free model and reports pr
   await expect(page.locator("#ns-key")).toBeFocused();
   expect(calls).toHaveLength(0);
   await page.locator("#ns-key").fill(fakeKey);
-  await expect(page.locator("#ns-router")).toHaveValue("https://openrouter.ai/api/v1");
-  await page.getByRole("button",{name:"Use automatic free router"}).click();
-  await expect(page.locator("#ns-model")).toHaveValue("openrouter/free");
+  await expect(page.locator("#ns-router")).toHaveValue(profile.router);
+  await expect(page.locator("#ns-model")).toHaveValue(pinned);
   await testButton.click();
-  await expect(page.getByText("OpenRouter’s free tier is rate limited. Try later.")).toBeVisible();
+  await expect(page.getByText("OpenRouter’s free tier is rate limited. Wait before trying again.")).toBeVisible();
   status=200;
   await testButton.click();
-  await expect(page.getByText(/returned a free-model completion from fixture:free/)).toBeVisible();
-  expect(calls).toEqual(Array(2).fill({url:"https://openrouter.ai/api/v1/chat/completions",model:"openrouter/free"}));
+  await expect(page.getByText(/INTELLECT-4 returned a completion/)).toBeVisible();
+  expect(calls).toEqual([pinned,pinned]);
 });
-test("agent automation: gateway recovery tests only zero-price tool models and applies the successful candidate",async({page})=>{
+test("agent automation: gateway failure never switches models and saved OpenRouter setups migrate",async({page})=>{
   const attempts:string[]=[];
-  const names=["google/gemma-4-26b-a4b-it:free","google/gemma-4-31b-it:free","nvidia/nemotron-3.5-lightning:free"];
+  let status=502;
   await page.route("https://openrouter.ai/**",async route=>{
     if(route.request().method()==="OPTIONS")return route.fulfill({status:204,headers:{"Access-Control-Allow-Origin":appOrigin,"Access-Control-Allow-Headers":"authorization, content-type","Access-Control-Allow-Methods":"POST,GET,OPTIONS"}});
-    if(route.request().url().endsWith("/models")){
-      return route.fulfill({json:{data:[...names.map(id=>({id,pricing:{prompt:"0",completion:"0"},supported_parameters:["tools"]})),{id:"test/paid:free",pricing:{prompt:"1",completion:"1"},supported_parameters:["tools"]}]}});
-    }
+    if(route.request().url().endsWith("/models"))return route.fulfill({json:{data:[{id:pinned}]}});
     if(route.request().method()!=="POST")return route.abort();
     const request=route.request().postDataJSON();
     attempts.push(request.model);
-    if(request.model==="openrouter/free")return route.fulfill({status:502});
-    if(request.model===names[0])return route.fulfill({status:503});
-    expect(request.model).toBe(names[1]);
+    expect(request.model).toBe(pinned);
+    if(status!==200)return route.fulfill({status});
     expect(request.tools[0].function.name).toBe("relayproof_connection_check");
-    return route.fulfill({json:{model:names[1],choices:[{message:{role:"assistant",tool_calls:[{function:{name:"relayproof_connection_check",arguments:"{}"}}]}}]}});
+    return route.fulfill({json:{model:pinned,choices:[{message:{role:"assistant",tool_calls:[{function:{name:"relayproof_connection_check",arguments:"{}"}}]}}]}});
+  });
+  await page.addInitScript(()=>{
+    if(sessionStorage.getItem("nsweb-byok-tab-key")===null){
+      sessionStorage.setItem("nsweb-byok-tab-key","sk-or-recovery-test-canary");
+      sessionStorage.setItem("nsweb-byok-router","https://openrouter.ai/api/v1");
+      sessionStorage.setItem("nsweb-byok-model","openrouter/free");
+    }
   });
   await page.goto("/#assistant");
   await page.locator("#ns-input").waitFor();
   await page.getByRole("button",{name:"Model settings",exact:true}).click();
-  await page.locator("#ns-key").fill("sk-or-recovery-test-canary");
-  await page.getByRole("button",{name:"Use automatic free router"}).click();
+  await expect(page.locator("#ns-model")).toHaveValue(pinned);
   await page.getByRole("button",{name:"Test free connection"}).click();
   await expect(page.getByText(/HTTP 502 \(Bad Gateway\)/)).toBeVisible();
-  await page.getByRole("button",{name:"Find working free model"}).click();
-  await expect(page.getByText(/Tool-calling check passed/)).toBeVisible();
-  await expect(page.locator("#ns-model")).toHaveValue(names[1]!);
-  expect(attempts).toEqual(["openrouter/free",names[0],names[1]]);
-  await Promise.all([page.waitForEvent("load"),page.getByRole("button",{name:"Apply free model"}).click()]);
+  expect(attempts).toEqual([pinned]);
+  status=200;
+  await page.getByRole("button",{name:"Test tool calling"}).click();
+  await expect(page.getByText(/INTELLECT-4 tool-calling check passed/)).toBeVisible();
+  expect(attempts).toEqual([pinned,pinned]);
+  await Promise.all([page.waitForEvent("load"),page.getByRole("button",{name:"Apply INTELLECT-4"}).click()]);
   await page.locator("#ns-input").waitFor();
-  await expect(page.locator("#ns-model")).toHaveValue(names[1]!);
+  await expect(page.locator("#ns-model")).toHaveValue(pinned);
 });
 type Tool={function:{name:string}};
 type Message={role:string;content:string;name?:string};
@@ -92,7 +97,7 @@ async function prepare(page:Page,openRouter=false){
     const request=route.request();const url=new URL(request.url());
     if(openRouter&&url.origin==="https://openrouter.ai"){
       if(url.pathname.endsWith("/chat/completions"))models.push(request.postDataJSON().model);
-      return scriptedRouter(route,"v2_supplier_v2","openrouter/free");
+      return scriptedRouter(route,"v2_supplier_v2",pinned);
     }
     if(url.origin===routerOrigin)return scriptedRouter(route,"v2_supplier_v2");
     if(url.origin===peerOrigin){requests.push(url.pathname);if(JSON.stringify(request.headers()).includes(key)||request.postData()?.includes(key))leaks.push(url.pathname);return route.continue();}
@@ -104,7 +109,7 @@ async function prepare(page:Page,openRouter=false){
   // Use the reference runtime's setup UI; the only credential is a synthetic canary.
   await page.getByRole("button",{name:"Agent workspace"}).click();
   await page.locator("#ns-key").fill(key);
-  if(openRouter)await page.getByRole("button",{name:"Use automatic free router"}).click();
+  if(openRouter)await expect(page.locator("#ns-model")).toHaveValue(pinned);
   await page.locator("#ns-apply").click();
   await page.waitForLoadState("domcontentloaded");
   await page.locator("#ns-input").waitFor();
@@ -147,7 +152,7 @@ test("agent automation: official runtime asks before actual peer contact and gro
   await expect(page.locator("#ns-msgs")).toContainText("9500000",{timeout:20000});
   expect(leaks).toHaveLength(0);
   expect(models.length).toBeGreaterThanOrEqual(4);
-  expect([...new Set(models)]).toEqual(["openrouter/free"]);
+  expect([...new Set(models)]).toEqual([pinned]);
 });
 test("agent automation: declined consent prevents peer requests",async({page})=>{
   const {requests}=await prepare(page);

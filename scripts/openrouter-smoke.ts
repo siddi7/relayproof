@@ -1,4 +1,5 @@
 import {chromium} from "@playwright/test";
+import profile from "../packages/browser-adapter/openrouter-profile.json" with {type:"json"};
 
 const key=process.env.OPENROUTER_API_KEY;
 if(!key?.startsWith("sk-or-")){
@@ -7,9 +8,9 @@ if(!key?.startsWith("sk-or-")){
 }
 const app="http://127.0.0.1:4173";
 const router="https://openrouter.ai";
-const model=process.env.RELAYPROOF_FREE_MODEL??"openrouter/free";
-if(model!=="openrouter/free"&&!/^[\w.-]+\/[\w.-]+:free$/.test(model)){
-  console.error("Choose openrouter/free or an explicit :free model.");
+const model=profile.model;
+if(process.env.RELAYPROOF_FREE_MODEL&&process.env.RELAYPROOF_FREE_MODEL!==model){
+  console.error("The live diagnostic uses the pinned INTELLECT-4 Free model.");
   process.exit(2);
 }
 const credential=key;
@@ -57,9 +58,7 @@ try{
   await page.locator("#ns-input").waitFor();
   await page.getByRole("button",{name:"Model settings",exact:true}).click();
   await page.locator("#ns-key").fill(credential);
-  await page.getByRole("button",{name:"Use automatic free router"}).click();
-  await page.locator("#ns-model").fill(model);
-  await Promise.all([page.waitForEvent("load"),page.locator("#ns-apply").click()]);
+  await Promise.all([page.waitForEvent("load"),page.getByRole("button",{name:"Apply INTELLECT-4"}).click()]);
   await page.locator("#ns-input").fill("List the active behavioral contracts. Call the website tool and report the contract IDs.");
   await page.locator("#ns-send").click();
   await page.locator("#ns-msgs .ns-msg.user").last().waitFor({timeout:20000});

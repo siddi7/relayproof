@@ -1,9 +1,10 @@
 import {spawnSync} from "node:child_process";
-import {mkdirSync,writeFileSync} from "node:fs";
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 
 const local=process.argv.includes("--local");
 const scripted=process.argv.includes("--scripted-only");
+const profile=JSON.parse(readFileSync(resolve("packages/browser-adapter/openrouter-profile.json"),"utf8"));
 const origins=["RELAYPROOF_WEB_ORIGIN","RELAYPROOF_SUPPLIER_ORIGIN","RELAYPROOF_LOGISTICS_ORIGIN"].map(name=>{
   const value=process.env[name];
   if(!value)throw Error(name+" is required");
@@ -35,13 +36,12 @@ for(const [name,url] of targets){
         return response.json();
       };
       const manifest=await read(new URL("agent-manifest.json",url));
-      if(manifest.llm_router?.base_url!=="https://openrouter.ai/api/v1"||manifest.llm_router?.mock!==false)throw Error("Unexpected router");
-      const free=id=>id==="openrouter/free"||typeof id==="string"&&id.endsWith(":free");
+      if(manifest.llm_router?.base_url!==profile.router||manifest.llm_router?.mock!==false)throw Error("Unexpected router");
       for(const network of manifest.networks){
         const address=new URL(network.hocon,url);
         if(address.origin!==new URL(url).origin)throw Error("Network outside published origin");
         const definition=await read(address);
-        if(!free(definition.llm_config?.model_name)||(definition.tools??[]).some(tool=>tool.llm_config?.model_name&&!free(tool.llm_config.model_name)))throw Error("A non-free model is configured");
+        if(definition.llm_config?.model_name!==profile.model||(definition.tools??[]).some(tool=>tool.llm_config?.model_name&&tool.llm_config.model_name!==profile.model))throw Error("The deployed model does not match the pinned profile");
       }
     }catch{
       console.log(name+": free-model preflight failed; no real request sent");

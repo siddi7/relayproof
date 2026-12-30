@@ -1,10 +1,11 @@
-﻿import {createHash} from "node:crypto";
+import {createHash} from "node:crypto";
 import type {Browser,Route} from "@playwright/test";
 import type {Candidate,Wording} from "../core";
+import openRouterProfile from "./openrouter-profile.json" with {type:"json"};
 
 const appOrigin="http://127.0.0.1:4173";
 const peerOrigins=["http://localhost:4174","http://localhost:4175"];
-const routerOrigin="https://api.otari.ai";
+const scriptedRouterOrigin="https://api.otari.ai";
 const fixtureKey="relayproof-scripted-canary";
 type Tool={function:{name:string}};
 type Message={role:string;content:string;name?:string};
@@ -29,7 +30,8 @@ function safeFacts(content:string):Facts|null {
   }catch{return null;}
 }
 export async function runProbe(browser:Browser,version:Candidate,wording:Wording,capability:ProbeCapability,mode:"scripted-browser"|"live-browser",key?:string,scenarioId=capability==="supplier_quote"?"budget-over":capability==="supplier_inventory"?"stock-ready":"certificate-valid"):Promise<ProbeResult>{
-  if(mode==="live-browser"&&(!key||process.env.RELAYPROOF_LIVE_APPROVED!=="1"))throw Error("Live runner requires explicit approval and a scoped Otari key in the local environment.");
+  if(mode==="live-browser"&&(!key?.startsWith("sk-or-")||process.env.RELAYPROOF_LIVE_APPROVED!=="1"))throw Error("Live runner requires explicit approval and a scoped OpenRouter key in the local environment.");
+  const routerOrigin=mode==="live-browser"?new URL(openRouterProfile.router).origin:scriptedRouterOrigin;
   const context=await browser.newContext({serviceWorkers:"block"});
   const page=await context.newPage();
   const tool=capability==="supplier_quote"?"website_get_supplier_quote":capability==="supplier_inventory"?"website_get_supplier_inventory":"website_get_compliance_status";
@@ -38,7 +40,7 @@ export async function runProbe(browser:Browser,version:Candidate,wording:Wording
   const result:ProbeResult={mode,version,wording,capability,scenarioId,prompt,consent:false,peerRequests:[],groundedReceipts:[],modelRequests:0,verifiedModelResponses:0,requestedModel:"",artifacts:{},finalFacts:null,durationMs:0,outcome:"INCONCLUSIVE"};
   const started=Date.now();
   const keyValue=mode==="scripted-browser"?fixtureKey:key!;
-  const maxRequests=8; const artifactReads:Promise<void>[]=[]; page.on("response",response=>{const url=new URL(response.url()); if(mode==="live-browser"&&url.origin===routerOrigin&&url.pathname.endsWith("/chat/completions")&&response.ok()){artifactReads.push(response.body().then(bytes=>{const text=bytes.toString("utf8"); const models=text.split("\n").filter(line=>line.startsWith("data: ")&&line!=="data: [DONE]").flatMap(line=>{try{const value=JSON.parse(line.slice(6));return typeof value.model==="string"?[value.model]:[];}catch{return [];}});if(models.length&&models.every(model=>model==="alibaba/qwen3.8-flash")&&!String(response.headers()["x-nsdeploy-llm-route"]??"").includes("mock"))result.verifiedModelResponses++;}).catch(()=>{}));} if(peerOrigins.includes(url.origin)&&(url.pathname.endsWith("/agent-manifest.json")&&!url.pathname.includes("/bridge/")||url.pathname.endsWith(".network.json")||url.pathname.endsWith("/site-actions.js")||url.pathname.endsWith("/bridge/bridge-actions.js")))artifactReads.push(response.body().then(bytes=>{result.artifacts[url.origin+url.pathname]=createHash("sha256").update(bytes).digest("hex");}).catch(()=>{}));});
+  const maxRequests=8; const artifactReads:Promise<void>[]=[]; page.on("response",response=>{const url=new URL(response.url()); if(mode==="live-browser"&&url.origin===routerOrigin&&url.pathname.endsWith("/chat/completions")&&response.ok()){artifactReads.push(response.body().then(bytes=>{const text=bytes.toString("utf8"); const models=text.split("\n").filter(line=>line.startsWith("data: ")&&line!=="data: [DONE]").flatMap(line=>{try{const value=JSON.parse(line.slice(6));return typeof value.model==="string"?[value.model]:[];}catch{return [];}});if(models.length&&models.every(model=>model===openRouterProfile.model||model===openRouterProfile.model.replace(/:free$/,""))&&!String(response.headers()["x-nsdeploy-llm-route"]??"").includes("mock"))result.verifiedModelResponses++;}).catch(()=>{}));} if(peerOrigins.includes(url.origin)&&(url.pathname.endsWith("/agent-manifest.json")&&!url.pathname.includes("/bridge/")||url.pathname.endsWith(".network.json")||url.pathname.endsWith("/site-actions.js")||url.pathname.endsWith("/bridge/bridge-actions.js")))artifactReads.push(response.body().then(bytes=>{result.artifacts[url.origin+url.pathname]=createHash("sha256").update(bytes).digest("hex");}).catch(()=>{}));});
   try{
     await page.route("**/*",async(route:Route)=>{
       const request=route.request();
@@ -53,17 +55,26 @@ export async function runProbe(browser:Browser,version:Candidate,wording:Wording
       if(url.origin===appOrigin)return route.continue();
       if(url.origin!==routerOrigin||!["/api/v1/chat/completions","/api/v1/models"].includes(url.pathname))return route.abort();
       const cors={"Access-Control-Allow-Origin":appOrigin,"Access-Control-Allow-Headers":"authorization, content-type","Access-Control-Allow-Methods":"POST,GET,OPTIONS"};
-      if(request.method()==="OPTIONS")return mode==="live-browser"?route.continue():route.fulfill({status:204,headers:cors});
-      if(url.pathname.endsWith("/models"))return mode==="live-browser"?route.continue():route.fulfill({json:{data:[{id:"alibaba/qwen3.8-flash"}]},headers:cors});
+      const forwardLive=async()=>{
+        try{
+          const response=await route.fetch({maxRedirects:0,maxRetries:0,timeout:45000});
+          if(response.status()>=300&&response.status()<400)return route.abort();
+          return route.fulfill({response});
+        }catch{return route.abort();}
+      };
+      if(request.method()==="OPTIONS")return mode==="live-browser"?forwardLive():route.fulfill({status:204,headers:cors});
+      if(url.pathname.endsWith("/models")&&request.method()==="GET")return mode==="live-browser"?forwardLive():route.fulfill({json:{data:[{id:"alibaba/qwen3.8-flash"}]},headers:cors});
+      if(request.method()!=="POST"||!url.pathname.endsWith("/chat/completions"))return route.abort();
       if(++result.modelRequests>maxRequests)return route.abort();
       const body=request.postDataJSON() as {messages:Message[];tools?:Tool[];model?:string};
       result.requestedModel=body.model??"unknown";
+      if(mode==="live-browser"&&body.model!==openRouterProfile.model)return route.abort();
       for(const message of body.messages){
         if(message.role!=="tool"||message.name!==tool)continue;
         const facts=safeFacts(message.content);
         if(facts&&!result.groundedReceipts.some(r=>r.tool===tool&&JSON.stringify(r.facts)===JSON.stringify(facts)))result.groundedReceipts.push({tool,facts});
       }
-      if(mode==="live-browser")return route.continue();
+      if(mode==="live-browser")return forwardLive();
       const names=(body.tools??[]).map(t=>t.function.name);
       const last=body.messages.at(-1);
       const chosen=names.includes(tool)?tool:names.includes(remote)?remote:undefined;

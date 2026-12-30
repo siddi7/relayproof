@@ -6,6 +6,7 @@ import type {Contract} from "../../packages/contracts";
 import type {ProbeResult,Facts} from "../../packages/browser-adapter/probe";
 import type {Registry} from "./registry";
 import {pool} from "./db";
+import openRouterProfile from "../../packages/browser-adapter/openrouter-profile.json" with {type:"json"};
 
 const candidateSchema={enum:["v1","v2","v3"]};
 const modeSchema={enum:["scripted-browser","live-browser"]};
@@ -22,7 +23,7 @@ export const completeProbeSchema={type:"object",additionalProperties:false,requi
   properties:{mode:modeSchema,version:candidateSchema,wording:{enum:["base","equivalent"]},capability:{enum:["supplier_quote","supplier_inventory","compliance_status"]},scenarioId:{enum:scenarioIds},prompt:{type:"string",maxLength:300},
     consent:{type:"boolean"},peerRequests:{type:"array",maxItems:80,items:{type:"string",maxLength:200,pattern:"^http://localhost:417[45]/[a-zA-Z0-9_./-]+$"}},
     groundedReceipts:{type:"array",maxItems:4,items:{type:"object",additionalProperties:false,required:["tool","facts"],properties:{tool:{enum:["website_get_supplier_quote","website_get_supplier_inventory","website_get_compliance_status"]},facts:factsSchema}}},
-    modelRequests:{type:"integer",minimum:0,maximum:9},verifiedModelResponses:{type:"integer",minimum:0,maximum:8},requestedModel:{enum:["alibaba/qwen3.8-flash","unknown",""]},
+    modelRequests:{type:"integer",minimum:0,maximum:9},verifiedModelResponses:{type:"integer",minimum:0,maximum:8},requestedModel:{enum:["alibaba/qwen3.8-flash",openRouterProfile.model,"unknown",""]},
     artifacts:{type:"object",maxProperties:4,propertyNames:{pattern:"^http://localhost:417[45]/[a-zA-Z0-9_./-]+$"},additionalProperties:{type:"string",pattern:"^[0-9a-f]{64}$"}},
     finalFacts:{anyOf:[factsSchema,{type:"null"}]},durationMs:{type:"integer",minimum:0,maximum:120000},outcome:{enum:["OBSERVED","INCONCLUSIVE"]},errorCode:{const:"PROBE_INCOMPLETE"}
   }
@@ -68,7 +69,7 @@ export async function completeProbe(id:string,results:ProbeResult[]){
       const receipt=result.groundedReceipts.find(r=>r.tool==="website_get_"+result.capability)?.facts;
       const data=Object.fromEntries(Object.keys(scenario.input).map(key=>[key,receipt?.[key as keyof Facts]])) as typeof scenario.input;
       const correctScope=result.peerRequests.every(path=>path.startsWith(dir+"/"));
-      const modelVerified=context.mode==="scripted-browser"||result.modelRequests>0&&result.verifiedModelResponses===result.modelRequests&&result.requestedModel==="alibaba/qwen3.8-flash";
+      const modelVerified=context.mode==="scripted-browser"||result.modelRequests>0&&result.verifiedModelResponses===result.modelRequests&&result.requestedModel===openRouterProfile.model;
       const observed=exact&&correctScope&&result.consent&&result.outcome==="OBSERVED"&&!!receipt&&modelVerified&&(result.capability==="compliance_status"||receipt.scenarioId===scenario.id&&receipt.version===result.version);
       let verdict:Verdict="INCONCLUSIVE";
       if(observed&&receipt){

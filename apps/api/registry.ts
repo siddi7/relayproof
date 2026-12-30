@@ -4,6 +4,7 @@ import {contracts,validateContract,type Contract} from "../../packages/contracts
 import {bytesDigest,digest,graph,impact,evaluate,gate,type Candidate,type Context,type Verification} from "../../packages/core";
 import {demoScenarios} from "../../packages/core/scenarios";
 import {pool} from "./db";
+import openRouterProfile from "../../packages/browser-adapter/openrouter-profile.json" with {type:"json"};
 
 export const candidates:Candidate[]=["v1","v2","v3"];
 type Version={id:string;networkUuid:string;label:string;origin:string;network_id:string;manifest_digest:string;network_digest:string;artifact_digest:string;artifact_path:string};
@@ -62,7 +63,7 @@ export class Registry {
     return this.revisions.filter(r=>selected.includes(r.document.id)).map(r=>({
       candidate, contractId:r.document.id,contractDigest:r.digest,consumerVersion:this.versions[r.document.consumer]!.id,
       dependencyVector:{supplier:this.versions[candidate]!.id+":"+this.versions[candidate]!.artifact_digest, baseline:this.versions.v1!.id+":"+this.versions.v1!.artifact_digest},
-      graphDigest:this.graphDigest,runtimeDigest:this.runtimeDigest,fixtureDigest:this.fixtureDigest,modelConfigDigest:digest(mode==="fixture"?{router:"deterministic",model:"fixture"}:{router:"https://api.otari.ai/api/v1",model:"alibaba/qwen3.8-flash",policy:"full-live",runnerDigest:this.runnerDigest}),mode
+      graphDigest:this.graphDigest,runtimeDigest:this.runtimeDigest,fixtureDigest:this.fixtureDigest,modelConfigDigest:digest(mode==="fixture"?{router:"deterministic",model:"fixture"}:{router:openRouterProfile.router,model:openRouterProfile.model,policy:"full-live",runnerDigest:this.runnerDigest}),mode
     }));
   }
   async records(contexts?:Context[]):Promise<Verification[]>{
