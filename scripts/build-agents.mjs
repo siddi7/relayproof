@@ -17,11 +17,12 @@ const logistics=process.env.RELAYPROOF_LOGISTICS_ORIGIN||"http://localhost:4175"
 const {parseHocon}=await import(pathToFileURL(join(skill,"runtime/hocon.js")).href); const partnerRules=parseHocon(readFileSync(join(skill,"templates/network.hocon"),"utf8").replace(/\r\n/g,"\n")).commondefs.replacement_strings.partner_rules.replace("website_<read_action>","website_list_contracts");
 const template=JSON.parse(readFileSync(join(skill,"templates/agent-manifest.json"),"utf8"));
 const openRouterProfile=JSON.parse(readFileSync(resolve("packages/browser-adapter/openrouter-profile.json"),"utf8"));
+const nvidiaProfile=JSON.parse(readFileSync(resolve("packages/browser-adapter/nvidia-profile.json"),"utf8"));
 const routerProfile=process.env.RELAYPROOF_ROUTER_PROFILE??"otari";
-if(!["otari","openrouter-free"].includes(routerProfile))throw Error("Unknown router profile");
+if(!["otari","openrouter-free","nvidia-nim"].includes(routerProfile))throw Error("Unknown router profile");
 const openRouterModel=process.env.RELAYPROOF_DEFAULT_FREE_MODEL??openRouterProfile.model;
 if(routerProfile==="openrouter-free"&&openRouterModel!==openRouterProfile.model)throw Error("OpenRouter deployment model must match the pinned profile");
-const modelName=routerProfile==="openrouter-free"?openRouterModel:"alibaba/qwen3.8-flash";
+const modelName=routerProfile==="nvidia-nim"?nvidiaProfile.model:routerProfile==="openrouter-free"?openRouterModel:"alibaba/qwen3.8-flash";
 const write=(dir,name,content)=>writeFileSync(join(dir,name),typeof content==="string"?content:JSON.stringify(content,null,2)+"\n");
 const request={type:"object",properties:{request:{type:"string",description:"Plain request with synthetic details only."}},required:["request"]};
 const agent=(name,description,instructions,tools)=>({name,function:{description,parameters:request},instructions,tools});
@@ -35,6 +36,7 @@ function build({dir,name,brand,description,queries,actions,tools,peers=[],labels
   const manifest=structuredClone(template);
   manifest.brand=brand;
   if(routerProfile==="openrouter-free")manifest.llm_router={...manifest.llm_router,base_url:openRouterProfile.router,byok_router:openRouterProfile.router,mock:false};
+  if(routerProfile==="nvidia-nim")manifest.llm_router={...manifest.llm_router,base_url:main+nvidiaProfile.relayPath,byok_router:openRouterProfile.router,mock:false,publisher_funded:true};
   manifest.networks=[{name,front_man:front,hocon:"./"+name+".network.json",description,tags:["agentified-website"],sample_queries:queries}];
   manifest.allowed_peers=peers;
   manifest.peer_policy.note="Only named peer origins after visitor approval.";
@@ -53,17 +55,28 @@ export function registerActions(registry){for(const definition of definitions) r
   write(dir,"site.js",`import {boot} from "./runtime/index.js";
 import {loadTabByokSetup,saveTabByokSetup} from "./runtime/byok.js";
 const profile=${JSON.stringify(openRouterProfile)};
+const nim=${JSON.stringify(nvidiaProfile)};
 const isOpenRouter=key=>typeof key==="string"&&key.trim().startsWith("sk-or-");
+const isNvidiaKey=key=>typeof key==="string"&&key.trim().startsWith("nvapi-");
 const pin=(setup)=>({...setup,router:profile.router,model:profile.model});
 try {
   const previous=loadTabByokSetup();
-  if(isOpenRouter(previous.key)&&(previous.model!==profile.model||previous.router!==profile.router))saveTabByokSetup(pin(previous));
+  if(isNvidiaKey(previous.key))saveTabByokSetup({key:"",router:"",model:""});
+  else if(isOpenRouter(previous.key)&&(previous.model!==profile.model||previous.router!==profile.router))saveTabByokSetup(pin(previous));
   const {engine}=await boot("#agent-app",{originUrl:new URL("./",import.meta.url).href,sandboxWorkerUrl:new URL("./runtime/sandbox-worker.js",import.meta.url).href});
   const status=document.querySelector("#assistant-status");
   const root=document.querySelector("#agent-app");
   const key=root.querySelector("#ns-key"),router=root.querySelector("#ns-router"),model=root.querySelector("#ns-model");
+  const publisher=engine.top?.manifest?.llm_router?.publisher_funded===true&&engine.top.manifest.llm_router.base_url?.endsWith(nim.relayPath);
+  const rejectNvidiaKey=()=>{
+    if(!key||!isNvidiaKey(key.value))return false;
+    key.value="";
+    status.textContent="Keep your NVIDIA key in your local gateway secret file. This browser form is for supported BYOK routers.";
+    return true;
+  };
   const pinFields=()=>{
     if(!key||!router||!model)return;
+    if(rejectNvidiaKey())return;
     const fixed=isOpenRouter(key.value);
     router.readOnly=fixed;model.readOnly=fixed;
     if(fixed){
@@ -71,17 +84,24 @@ try {
       if(model.value!==profile.model){model.value=profile.model;model.dispatchEvent(new Event("input",{bubbles:true}));}
     }
   };
+  key?.addEventListener("input",rejectNvidiaKey,true);
   key?.addEventListener("input",pinFields);
   root.querySelector("#ns-profile")?.addEventListener("change",pinFields);
   root.querySelector("#ns-apply")?.addEventListener("click",pinFields,true);
   root.querySelector("#ns-save-profile")?.addEventListener("click",pinFields,true);
+  root.addEventListener("relayproof:use-nvidia",()=>{
+    if(publisher){
+      saveTabByokSetup({key:"",router:"",model:""});
+      location.reload();
+    }
+  });
   pinFields();
   if(isOpenRouter(engine.byokKey)&&(engine.modelOverride!==profile.model||engine.routerOverride!==profile.router)){
     saveTabByokSetup(pin({key:engine.byokKey}));
     const stored=loadTabByokSetup();
     if(stored.router===profile.router&&stored.model===profile.model){status.textContent="Applying "+profile.label+"…";location.reload();}
     else {root.querySelector("#ns-send").disabled=true;status.textContent="Apply the pinned OpenRouter model in AI model settings.";}
-  }else status.textContent=engine.byokKey&&engine.byokKey!=="demo"?(isOpenRouter(engine.byokKey)?profile.label+" configured":"Assistant ready"):"Configure your router key in AI model settings.";
+  }else status.textContent=engine.byokKey&&engine.byokKey!=="demo"?(isOpenRouter(engine.byokKey)?profile.label+" configured":"Assistant ready"):publisher?nim.label+" · bounded operator gateway":"Configure your router key in AI model settings.";
 } catch(error) { document.querySelector("#assistant-status").textContent="Assistant startup failed. The page remains available."; console.error(error); }`);
   execFileSync(process.execPath,[join(skill,"scripts/build_network.mjs"),join(dir,name+".hocon"),"--manifest",join(dir,"agent-manifest.json")],{stdio:"inherit"});
   execFileSync(process.execPath,[join(skill,"scripts/build_network.mjs"),join(dir,name+".hocon"),"--manifest",join(dir,"agent-manifest.json"),"--check"],{stdio:"inherit"});

@@ -2,7 +2,7 @@
 
 **Verify the behavior of agents you depend on.**
 
-**[Try the live RelayProof demo](https://relayproof-siddi7-web.onrender.com/)** · [Completed run and subtitled walkthrough](https://relayproof-siddi7-web.onrender.com/#replay) · [Passing CI run](https://github.com/siddi7/relayproof/actions/runs/52755949359)
+**[Try the live RelayProof demo](https://relayproof-siddi7-web.onrender.com/)** · [Completed run and subtitled walkthrough](https://relayproof-siddi7-web.onrender.com/#replay) · [Passing CI run](https://github.com/siddi7/relayproof/actions/runs/52821540865)
 
 RelayProof is a research prototype for dependency-aware behavioral CI/CD on the Open Agentic Web. A provider can preserve a valid manifest and tool schema while changing its business behavior. RelayProof registers immutable artifacts, selects affected consumer contracts, evaluates version × wording pairs against independent deterministic oracles, and returns an evidence-backed release decision.
 
@@ -42,6 +42,10 @@ Separately published local peer networks:
 - [RelayProof manifest](http://127.0.0.1:4173/agent-manifest.json)
 
 The browser runtime is the pinned upstream OAW Profile 0.3 reference. In Agent workspace, the visitor can configure an approved router key via the runtime's AI model settings and consent to each peer request. The local scripted worker uses an intercepted model endpoint and actual browser peer execution, and does not make live inference requests.
+
+### Bring your own model key
+
+The completed demo and fixture release gates require no API key. Reviewers who want live inference must supply their own provider credential privately. For NVIDIA NIM (`moonshotai/kimi-k3.1-pro`), follow the [NVIDIA bring-your-own-key setup](docs/nvidia.md) to run your own local gateway. The optional public operator gateway is disabled by default. The existing browser-direct OpenRouter setup remains available.
 
 ### OpenRouter and agent automation
 
@@ -119,7 +123,7 @@ Two full browser suites ran across both peer origins using scripted inference. E
 
 See [evaluation](docs/evaluation.md), [status](docs/status.md), [upstream](docs/upstream.md), [architecture](docs/architecture.md), [API](docs/api.md), [contracts](docs/contracts.md), [deployment](docs/deploy.md), [threat model](docs/threat-model.md), [research](docs/research.md), [judge guide](docs/judge-guide.md).
 
-**Release status:** local functional prototype. Official build and partner artifact checks pass. The unmodified official scripted-only checker passed all five local site page/file checks (each exit 0), after resolving environment and hosting issues. Real-model and public HTTPS conformance remain unverified. No external publication or competition submission has occurred.
+**Release status:** public demonstration and source available. The unmodified official scripted-only checker passed all five deployed site page/file checks. Authenticated real-model conformance and the entrant-narrated competition video remain pending.
 
 Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [SECURITY](SECURITY.md).
 

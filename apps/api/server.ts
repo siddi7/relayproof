@@ -7,6 +7,7 @@ import {Registry,candidates} from "./registry";
 import {createProbe,completeProbe,recentProbes,createProbeSchema,completeProbeSchema} from "./probes";
 import type {ProbeResult} from "../../packages/browser-adapter/probe";
 import type {Candidate} from "../../packages/core";
+import {registerNvidiaRelay} from "./nvidia-relay";
 
 const candidateSchema={type:"object",additionalProperties:false,required:["candidate"],properties:{candidate:{enum:candidates}}} as const;
 const checkSchema={type:"object",additionalProperties:false,required:["candidate"],properties:{candidate:{enum:candidates},mode:{enum:["fixture","live"]}}} as const;
@@ -16,6 +17,7 @@ export async function buildApi(){
   await registry.seed();
   const app=Fastify({logger:false,bodyLimit:64*1024,requestTimeout:15000,ajv:{customOptions:{removeAdditional:false,coerceTypes:false}}});
   await app.register(rateLimit,{max:120,timeWindow:"1 minute"});
+  registerNvidiaRelay(app);
   function authorized(header: string|undefined, token=process.env.RELAYPROOF_TOKEN){
 
     if(!token||!header?.startsWith("Bearer "))return false;

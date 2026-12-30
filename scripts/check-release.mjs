@@ -4,7 +4,8 @@ import {resolve} from "node:path";
 
 const local=process.argv.includes("--local");
 const scripted=process.argv.includes("--scripted-only");
-const profile=JSON.parse(readFileSync(resolve("packages/browser-adapter/openrouter-profile.json"),"utf8"));
+const nvidia=process.argv.includes("--nvidia");
+const profile=JSON.parse(readFileSync(resolve(nvidia?"packages/browser-adapter/nvidia-profile.json":"packages/browser-adapter/openrouter-profile.json"),"utf8"));
 const origins=["RELAYPROOF_WEB_ORIGIN","RELAYPROOF_SUPPLIER_ORIGIN","RELAYPROOF_LOGISTICS_ORIGIN"].map(name=>{
   const value=process.env[name];
   if(!value)throw Error(name+" is required");
@@ -14,12 +15,18 @@ const origins=["RELAYPROOF_WEB_ORIGIN","RELAYPROOF_SUPPLIER_ORIGIN","RELAYPROOF_
 });
 if(new Set(origins).size!==3)throw Error("Three distinct site origins required");
 const env={...process.env};
+delete env.NVIDIA_API_KEY;
 if(!scripted){
-  if(env.RELAYPROOF_LIVE_APPROVED!=="1"||!env.CONFORMANCE_OPENROUTER_API_KEY)throw Error("Configure a scoped OpenRouter key and approve the bounded free-model check locally.");
+  if(env.RELAYPROOF_LIVE_APPROVED!=="1"||!nvidia&&!env.CONFORMANCE_OPENROUTER_API_KEY)throw Error("Configure the model credential and approve the bounded real-model check locally.");
+  if(nvidia){
+    const response=await fetch(origins[0]+profile.relayPath+"/status",{redirect:"error",signal:AbortSignal.timeout(90000)});
+    const status=await response.json();
+    if(!response.ok||status.enabled!==true||status.model!==profile.model||status.remaining<5)throw Error("The NVIDIA gateway is disabled or has insufficient remaining allowance.");
+  }
 }
-for(const name of Object.keys(env))if(name.startsWith("CONFORMANCE_")&&name.endsWith("_API_KEY")&&(scripted||name!=="CONFORMANCE_OPENROUTER_API_KEY"))delete env[name];
+for(const name of Object.keys(env))if(name.startsWith("CONFORMANCE_")&&name.endsWith("_API_KEY")&&(scripted||nvidia||name!=="CONFORMANCE_OPENROUTER_API_KEY"))delete env[name];
 const targets=[["main",origins[0]+"/"],...["v1","v2","v3"].map(version=>["supplier-"+version,origins[1]+"/"+version+"/"]),["compliance",origins[2]+"/"]];
-const out=resolve("docs/results",local?"release-local":"release-public");
+const out=resolve("docs/results",(local?"release-local":"release-public")+(nvidia?"-nvidia":""));
 mkdirSync(out,{recursive:true});
 let failed=false;
 for(const [name,url] of targets){
@@ -36,7 +43,8 @@ for(const [name,url] of targets){
         return response.json();
       };
       const manifest=await read(new URL("agent-manifest.json",url));
-      if(manifest.llm_router?.base_url!==profile.router||manifest.llm_router?.mock!==false)throw Error("Unexpected router");
+      const expectedRouter=nvidia?origins[0]+profile.relayPath:profile.router;
+      if(manifest.llm_router?.base_url!==expectedRouter||manifest.llm_router?.mock!==false||nvidia&&manifest.llm_router?.publisher_funded!==true)throw Error("Unexpected router");
       for(const network of manifest.networks){
         const address=new URL(network.hocon,url);
         if(address.origin!==new URL(url).origin)throw Error("Network outside published origin");

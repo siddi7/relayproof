@@ -21,6 +21,8 @@ The public production entry point binds the real web service, serves the compile
 
 ## Official checker
 
+For NVIDIA NIM, use the [bring-your-own-key setup and NVIDIA conformance instructions](nvidia.md). The optional operator relay is disabled until an operator configures a private key and explicitly enables the service.
+
 Set the three origin variables to the actual assigned HTTPS domains. The production build pins OpenRouter's `prime-intellect/intellect-4:free` profile. Use a locally configured, scoped free-model credential for the official checker. On Windows with installed Chrome, set `CHROME_PATH` to its executable.
 
 ```powershell

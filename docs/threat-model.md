@@ -19,3 +19,7 @@ No real purchases, private records, writes, or chain-of-thought collection. Repo
 
 The demo does not prevent provider regressions, make unavailable peers safe, or prove universal policy adherence. Unknown graph dependencies expand the selection; missing evidence blocks. Stale evidence is never reused for a new context.
 
+## Optional NVIDIA inference gateway
+
+The disabled-by-default NVIDIA publisher relay adds a controlled inference destination for synthetic prototype use. It keeps the operator API key server-side and rejects visitor Authorization headers. The pin, allowed function names, body and token limits, deadline, shared persistent daily budget and PostgreSQL advisory lock bound the upstream operation. Browser origin validation does not authenticate a caller, and allowed tool names do not prove prompt content is synthetic. Public requests can consume the shared budget. Inference text is sent to the selected NVIDIA endpoint and is not persisted by the relay. The browser continues to own peer consent and action execution. See [configuration and limitations](nvidia.md).
+

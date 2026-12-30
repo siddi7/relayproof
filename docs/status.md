@@ -2,6 +2,24 @@
 
 ## Local milestones
 
+### NVIDIA NIM backup, 31 December 2026
+
+The user approved a disabled-by-default bounded publisher gateway for `moonshotai/kimi-k3.1-pro` and reviewer instructions for their own API keys. The NVIDIA-hosted endpoint returned HTTP 200 to unauthenticated OPTIONS requests from both the public and local origins, with no Access-Control-Allow-Origin header. The official browser runtime therefore uses the supported publisher-funded router profile when NVIDIA is selected. The key stays in the local operator gateway or private Render environment. No real credential was loaded or used and no authenticated NVIDIA request was made.
+
+Added `apps/api/nvidia-relay.ts`, `apps/api/migrations/003_nim_relay_budget.sql`, `packages/browser-adapter/nvidia-profile.json`, `apps/web/nvidia.tsx`, `scripts/start-nvidia-local.ps1`, and tests for gateway restrictions and the official browser runtime. Updated `apps/api/server.ts`, `apps/web/src.tsx`, `scripts/build-agents.mjs`, `scripts/check-release.mjs`, `scripts/dev.ts`, `vite.config.ts`, five generated site wrappers, `.env.example`, CI and reviewer documentation. The gateway's shared persistent allowance defaults to 30 UTC requests per day with a maximum of 60, one concurrent request, 1,024 completion tokens, no redirects or retries, exact destination and pinned model. Public deployment defaults remain OpenRouter and the NVIDIA relay is disabled. Reviewer instructions are in [NVIDIA BYOK](nvidia.md).
+
+Observed verification:
+
+- `npm run agent:build` with `RELAYPROOF_ROUTER_PROFILE=nvidia-nim` — all five official network build/check pairs exit 0.
+- `RELAYPROOF_DB_TEST=1 npm test` with the real local validation PostgreSQL — 22/22 tests passed, including gateway mock request/lock/budget checks. The new migration and disabled status endpoint were exercised on PostgreSQL.
+- `npm run typecheck`, `npm run lint`, `npm run build` — exit 0.
+- `npm run test:browser -- tests/nvidia-browser.spec.ts` under the NVIDIA profile — 2/2 passed. The scripted gateway accepted the actual runtime request shape without visitor credentials, and four or more pinned model requests executed a consented real local peer quote. The upstream inference was intercepted and no NVIDIA request was made.
+- `npm run conformance:release -- --local --scripted-only --nvidia` — all five reports PASS, real model check skipped. [Reports](results/release-local-nvidia/).
+- Restored the ordinary local profile, rebuilt and ran `npm run test:browser` — nine passed, one NVIDIA-specific test skipped because it requires the explicitly selected gateway profile. That test passed in the separate NVIDIA run above.
+- GitHub's two most recent completed runs were successful, including [52821540865](https://github.com/siddi7/relayproof/actions/runs/52821540865). Public Render `/ready` returned PostgreSQL ready, but the deployed manifest still used `openrouter/free`; Render manual redeploy is required to update it.
+
+Remaining work: configure a new private operator credential if desired, enable the gateway and rebuild the three sites with the shared NVIDIA profile, run the approved live checker, and finish the entrant-narrated video. The trusted release gate still requires independently scoped live worker evidence. Current local and public scripted reports do not establish real-model compatibility.
+
 ### Pinned INTELLECT-4 Free model, 31 December 2026
 
 The GitHub failure email was rechecked against the actual runs. The only failed run remains 52755495721; the replacement run 52755949359 completed successfully. The public Render readiness and fixture decisions were healthy before the model update. The deployed model on the main and peer networks was `openrouter/free`.
@@ -11,6 +29,8 @@ OpenRouter's public catalog returned `prime-intellect/intellect-4:free` with zer
 The eight local browser tests passed, including a simulated HTTP 502 that never triggered another model, migration of an older automatic router setup and actual browser peer consent/grounding. All 19 core/PostgreSQL tests, typecheck, lint and the official network builds passed. The revised subtitled recording was captured with a controlled failure and same-model tool reply; playback verified at 1440 × 900, 89.64 seconds.
 
 Authenticated inference still requires the entrant's scoped OpenRouter credential. No key is available in the secure local credential file. Public deployment verification for the new model must be recorded after Render has rebuilt all three services.
+
+The pinned model source was published at commit d1909ca81fa3a8a5e2cc5cef4d66f784e9d5588d. [GitHub Actions run 52821540865](https://github.com/siddi7/relayproof/actions/runs/52821540865) completed successfully, including both full browser diagnostics. Local canonical browser probe completed with nine grounded cells, matching artifact digests, 36 intercepted requests and the expected two budget FAIL cells. Isolated OpenRouter-profile generation confirmed the pinned INTELLECT-4 model in all five network definitions. The Render Blueprint schema validated. A final public check still returned HTTP 200 for all five networks with the previous `openrouter/free` model. The existing site is operational, but the new commit requires Blueprint sync and rebuild of the three services; Render account access is unavailable to this session.
 
 ### Public deployment verification, 30 December 2026
 

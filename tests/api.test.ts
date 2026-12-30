@@ -9,6 +9,7 @@ describe.skipIf(!enabled)("PostgreSQL control plane",()=>{
   afterAll(async()=>{await api?.app.close();await pool.end();});
   it("readiness and authenticated fixture verification with immutable evidence",async()=>{
     expect((await api.app.inject("/ready")).statusCode).toBe(200);
+    expect((await api.app.inject("/nim/v1/status")).json()).toMatchObject({model:"moonshotai/kimi-k3.1-pro"});
     const unauthorized=await api.app.inject({method:"POST",url:"/api/v1/verifications",payload:{candidate:"v2"}});
     expect(unauthorized.statusCode).toBe(401);
     const untrustedRunner=await api.app.inject({method:"POST",url:"/api/v1/runner/jobs",headers:{authorization:"Bearer "+token},payload:{candidate:"v2",mode:"scripted-browser"}});expect(untrustedRunner.statusCode).toBe(401);

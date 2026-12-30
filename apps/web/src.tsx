@@ -9,6 +9,7 @@ import {BrowserDiagnostics} from "./diagnostics";
 import {Landing,type FixturePreview} from "./landing";
 import {CompletedRun} from "./replay";
 import {OpenRouterPanel} from "./openrouter";
+import {NvidiaPanel} from "./nvidia";
 import "./styles.css";
 import "./landing.css";
 import "./chat.css";
@@ -166,7 +167,7 @@ function App(){
         <section id="assistant" className="panel assistant" aria-labelledby="assistant-heading" hidden={tab!=="assistant"&&tab!=="overview"&&tab!=="home"}>
           <div className="chat-intro"><div className="chat-emblem"><Workflow size={24}/></div><div><h2 id="assistant-heading">Evidence chat</h2><p id="assistant-status" role="status">Starting the browser runtime…</p></div><button className="secondary" onClick={()=>{const settings=document.querySelector<HTMLDetailsElement>("#agent-app .ns-settings");if(settings){settings.open=true;settings.querySelector("summary")?.focus();settings.scrollIntoView({block:"start"});}}}>Model settings</button><button className="secondary gateway-button" onClick={()=>{const settings=document.querySelector<HTMLDetailsElement>("#agent-app .ns-settings");if(settings){settings.open=true;document.getElementById("openrouter-recovery")?.scrollIntoView({block:"center"});}}}>INTELLECT-4 diagnostics</button></div>
           <div className="prompt-starters" aria-label="Suggested questions">{[["Explain the v2 gate","Why is supplier v2 eligible or blocked under the fixture policy? Cite the current contract checks and evidence."],["Check a quote","Read supplier v2 quote for EQ-01. Show its reported total and compare it with the budget."],["List contracts","List the active behavioral contracts."],["Check compliance","What is the synthetic compliance status?"]].map(([label,prompt])=><button key={label} onClick={()=>fillPrompt(prompt!)}>{label}<ArrowRight size={13}/></button>)}</div>
-          <div id="agent-app"><div data-ns-slot="header"></div><div className="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><details className="chat-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div><OpenRouterPanel/></details></div>
+          <div id="agent-app"><div data-ns-slot="header"></div><div className="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><details className="chat-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div><NvidiaPanel/><OpenRouterPanel/></details></div>
         </section>
         <footer><span><Code2 size={15}/> RelayProof · synthetic research prototype</span><span>Open Agentic Web · Profile 0.3</span></footer>
       </main>

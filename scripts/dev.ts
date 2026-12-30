@@ -9,8 +9,11 @@ const start=(args:string[],env:NodeJS.ProcessEnv=process.env)=>{
 const tsx=resolve("node_modules/tsx/dist/cli.mjs");
 const serve=resolve("scripts/serve-peer.mjs");
 start([tsx,"apps/api/server.ts"],{...process.env,RELAYPROOF_LOCAL_DEMO:"1"});
-start([resolve("node_modules/vite/bin/vite.js")]);
-start([serve,"apps/supplier-peer/public","4174"]);
-start([serve,"apps/logistics-peer/public","4175"]);
+const publicEnvironment={...process.env};
+delete publicEnvironment.NVIDIA_API_KEY;
+delete publicEnvironment.RELAYPROOF_NVIDIA_RELAY_ENABLED;
+start([resolve("node_modules/vite/bin/vite.js")],publicEnvironment);
+start([serve,"apps/supplier-peer/public","4174"],publicEnvironment);
+start([serve,"apps/logistics-peer/public","4175"],publicEnvironment);
 for(const signal of ["SIGINT","SIGTERM"] as const) process.on(signal,()=>{for(const child of children)child.kill();});
 

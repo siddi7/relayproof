@@ -4,6 +4,8 @@
 
 Open the [local landing page](http://127.0.0.1:4173/) after starting the project. The [completed run](http://127.0.0.1:4173/#replay) is the fastest way to inspect a recorded example.
 
+Public reviewers can open the [hosted completed run](https://relayproof-siddi7-web.onrender.com/#replay) without an API key. For live inference, bring your own OpenRouter credential or follow the [private NVIDIA NIM local gateway setup](nvidia.md). The optional operator-funded NVIDIA allowance stays disabled until the operator configures it privately.
+
 1. Choose **Run full demo** to create three fresh verification jobs. Use **Presentation mode** to expand the results.
 2. Read the fixture decisions from left to right. The baseline is eligible, the candidate is blocked, and the repair is eligible. Inventory passes in all three.
 3. Choose **Inspect v2**. Compare the independently expected INR 103,000 with the supplier's INR 95,000. Change the scenario to inspect the budget-equality control.
