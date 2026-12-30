@@ -12,6 +12,8 @@ The isolated production release profile built all five bundles with `RELAYPROOF_
 
 The entrant will record the narration using the timed script in [submission-checklist.md](submission-checklist.md). Render account access, a scoped live model key, public URL verification and the public YouTube upload remain pending.
 
+The source is published at [siddi7/relayproof](https://github.com/siddi7/relayproof), public on branch main. The reviewed export excludes the private prompt and agent instruction files, local databases, dependency caches and credentials. The expanded production-profile browser test passed the actual consent and grounded peer interaction using intercepted free-model inference. The first [public CI run](https://github.com/siddi7/relayproof/actions/runs/52755495721) passed installation, build, core tests and the earlier gates, then failed when Playwright's downloaded Chrome could not initialize its sandbox on the Linux runner. CI now selects Ubuntu 24.04's installed Google Chrome for the unmodified checker and browser tools; the rerun must be verified.
+
 ### Free-model gateway recovery and subtitled demo, 30 December 2026
 
 `apps/web/openrouter.tsx` now distinguishes HTTP 502, 503 and 504, corrects the provider URL when configuring an OpenRouter key, and offers bounded recovery. The public catalog must list zero prompt/completion/request prices and tool support. Up to three alternate named free models receive a synthetic tool-call check. Authentication, credit and rate-limit errors stop the search. Apply free model uses the official runtime's save-and-start control. The current free catalog was independently fetched from OpenRouter on this workstation.

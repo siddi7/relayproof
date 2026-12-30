@@ -6,8 +6,8 @@ Target deadline: 11 January 2027, 21:30 IST. Verify the [official rules](https:/
 
 The repository contains a free-tier Render Blueprint (`render.yaml`) for one Node web service, two static peer sites and one PostgreSQL 17 database. Proposed service names and domains appear in the Blueprint; they are unverified until Render assigns the actual URLs.
 
-1. Publish the reviewed source repository with the entrant's authorization.
-2. In a connected Render account, create a Blueprint from that repository and review all four resources. Confirm that the web service and database are Free, the two peers are static, and the total cost is zero before creating them.
+1. The reviewed source is published at [siddi7/relayproof](https://github.com/siddi7/relayproof).
+2. Open [Deploy RelayProof on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fsiddi7%2Frelayproof), sign in, and review all four resources. Confirm that the web service and database are Free, the two peers are static, and the total cost is zero before creating them.
 3. Compare Render's actual three HTTPS domains to the shared `relayproof-demo-origins` group. If a hostname differs, update the group and rebuild each service. All artifacts and the API must share the actual origins.
 4. Visit the public root and each peer version. The web service starts with current controlled fixture evidence in PostgreSQL, and its public interface opens recorded evidence. The saved rehearsal is historical local evidence, identified as such in the interface.
 5. Check the [free-tier limitations](https://render.com/docs/free), particularly the one-minute cold start, 30-day database expiration, included bandwidth and pipeline minutes. Confirm the service remains available through the judging period.
@@ -28,6 +28,8 @@ npm run conformance:release
 ```
 
 The command tests all five sites, saves each actual JSON report under `docs/results/release-public`, and requires the real-model check to pass in live mode. Before a real check it verifies that each manifest and network uses the OpenRouter free profile. The official checker makes a single real request per site. This confirms protocol and model compatibility; the full trusted live release evidence policy is evaluated separately.
+
+On Windows, `powershell -ExecutionPolicy Bypass -File scripts/set-conformance-key.ps1` prompts for a masked OpenRouter key and stores it encrypted with Windows DPAPI under the ignored `.local` directory. Run `scripts/check-public.ps1` under the same Windows account with the actual `-WebOrigin`, `-SupplierOrigin` and `-ComplianceOrigin` values. The checker uses the decrypted credential in the process environment and clears it on exit. No key is committed or printed.
 
 ## Your 84-second narration
 

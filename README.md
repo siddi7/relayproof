@@ -12,6 +12,8 @@ All procurement, inventory and certification data is synthetic. The demonstratio
 
 For public release preparation, see the [submission checklist](docs/submission-checklist.md), including the Render Blueprint, production server, official conformance automation and entrant narration script.
 
+[Deploy RelayProof on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fsiddi7%2Frelayproof) opens the proposed free-service Blueprint for account review.
+
 Requirements: Node.js 22.12+, Git, PostgreSQL 17 (Docker Compose is the portable default), and Chromium for browser checks.
 
 ```sh

@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:17-alpine
@@ -38,7 +38,11 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - name: Select installed Chrome
+        run: |
+          CHROME_PATH=$(command -v google-chrome)
+          "$CHROME_PATH" --version
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
       - name: Start local control plane and peers
         run: |
           npm run dev > /tmp/relayproof.log 2>&1 &
@@ -69,7 +73,6 @@ jobs:
       - name: Official scripted-only conformance
         run: |
           mkdir -p docs/results/ci
-          CHROME_PATH=$(node --input-type=module -e "import {chromium} from 'playwright'; console.log(chromium.executablePath())")
           node upstream/agentic-web/conformance/check_site.mjs http://127.0.0.1:4173/ --local-site --scripted-only --chrome "$CHROME_PATH" --json > docs/results/ci/main.json
           for version in v1 v2 v3; do
             node upstream/agentic-web/conformance/check_site.mjs "http://localhost:4174/$version/" --local-site --scripted-only --chrome "$CHROME_PATH" --json > "docs/results/ci/$version.json"
